@@ -9,7 +9,7 @@
    "sub": "Division D as it should look in 2027 (projected)",
    "teams": 10,
    "players": 284,
-   "bytes": 741830
+   "bytes": 749838
   },
   {
    "id": "k27",
@@ -20,7 +20,7 @@
    "sub": "Division K as it should look in 2027 (projected)",
    "teams": 10,
    "players": 322,
-   "bytes": 763047
+   "bytes": 770946
   },
   {
    "id": "d26",
@@ -31,7 +31,7 @@
    "sub": "Division D as played in 2026",
    "teams": 10,
    "players": 251,
-   "bytes": 681539
+   "bytes": 688872
   },
   {
    "id": "k26",
@@ -42,7 +42,7 @@
    "sub": "Division K as played in 2026",
    "teams": 10,
    "players": 332,
-   "bytes": 792553
+   "bytes": 798709
   }
  ],
  "built": "2026-12-05"
