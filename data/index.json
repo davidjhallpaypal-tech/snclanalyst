@@ -12,7 +12,69 @@
    "sub": "Division A as played in 2026",
    "teams": 10,
    "players": 252,
-   "bytes": 650405
+   "bytes": 650405,
+   "team_list": [
+    [
+     "belvoir-1st-xi",
+     "Belvoir 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "calverton-1st-xi",
+     "Calverton 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "caythorpe-2nd-xi",
+     "Caythorpe 2nd XI",
+     "A",
+     "A"
+    ],
+    [
+     "flintham-1st-xi",
+     "Flintham 1st XI",
+     "A",
+     "B"
+    ],
+    [
+     "gedling-colliery-1st-xi",
+     "Gedling Colliery 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "hucknall-2nd-xi",
+     "Hucknall 2nd XI",
+     "A",
+     "A"
+    ],
+    [
+     "madni-1st-xi",
+     "Madni 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "notts-unity-casuals-1st-xi",
+     "Notts Unity Casuals 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "plumtree-2nd-xi",
+     "Plumtree 2nd XI",
+     "A",
+     "B"
+    ],
+    [
+     "wollaton-2nd-xi",
+     "Wollaton 2nd XI",
+     "A",
+     "A"
+    ]
+   ]
   },
   {
    "id": "a27",
@@ -26,7 +88,69 @@
    "sub": "Division A as it should look in 2027 (projected)",
    "teams": 10,
    "players": 226,
-   "bytes": 601877
+   "bytes": 601877,
+   "team_list": [
+    [
+     "belvoir-1st-xi",
+     "Belvoir 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "calverton-1st-xi",
+     "Calverton 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "caythorpe-2nd-xi",
+     "Caythorpe 2nd XI",
+     "A",
+     "A"
+    ],
+    [
+     "gedling-colliery-1st-xi",
+     "Gedling Colliery 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "hoveringham-1st-xi",
+     "Hoveringham 1st XI",
+     "B",
+     "A"
+    ],
+    [
+     "hucknall-2nd-xi",
+     "Hucknall 2nd XI",
+     "A",
+     "A"
+    ],
+    [
+     "kirkby-portland-1st-xi",
+     "Kirkby Portland 1st XI",
+     "B",
+     "A"
+    ],
+    [
+     "madni-1st-xi",
+     "Madni 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "notts-unity-casuals-1st-xi",
+     "Notts Unity Casuals 1st XI",
+     "A",
+     "A"
+    ],
+    [
+     "wollaton-2nd-xi",
+     "Wollaton 2nd XI",
+     "A",
+     "A"
+    ]
+   ]
   },
   {
    "id": "b26",
@@ -40,7 +164,69 @@
    "sub": "Division B as played in 2026",
    "teams": 10,
    "players": 254,
-   "bytes": 652101
+   "bytes": 652101,
+   "team_list": [
+    [
+     "attenborough-2nd-xi",
+     "Attenborough 2nd XI",
+     "B",
+     "B"
+    ],
+    [
+     "cavaliers-carrington-3rd-xi",
+     "Cavaliers & Carrington 3rd XI",
+     "B",
+     "B"
+    ],
+    [
+     "collingham-district-2nd-xi",
+     "Collingham & District 2nd XI",
+     "B",
+     "B"
+    ],
+    [
+     "eastwood-town-1st-xi",
+     "Eastwood Town 1st XI",
+     "B",
+     "C"
+    ],
+    [
+     "fiskerton-thurgarton-1st-xi",
+     "Fiskerton & Thurgarton 1st XI",
+     "B",
+     "B"
+    ],
+    [
+     "hoveringham-1st-xi",
+     "Hoveringham 1st XI",
+     "B",
+     "A"
+    ],
+    [
+     "keyworth-1st-xi",
+     "Keyworth 1st XI",
+     "B",
+     "B"
+    ],
+    [
+     "kirkby-portland-1st-xi",
+     "Kirkby Portland 1st XI",
+     "B",
+     "A"
+    ],
+    [
+     "long-eaton-1st-xi",
+     "Long Eaton 1st XI",
+     "B",
+     "C"
+    ],
+    [
+     "west-bridgfordians-2nd-xi",
+     "West Bridgfordians 2nd XI",
+     "B",
+     "B"
+    ]
+   ]
   },
   {
    "id": "b27",
@@ -54,7 +240,69 @@
    "sub": "Division B as it should look in 2027 (projected)",
    "teams": 10,
    "players": 284,
-   "bytes": 687076
+   "bytes": 687076,
+   "team_list": [
+    [
+     "attenborough-2nd-xi",
+     "Attenborough 2nd XI",
+     "B",
+     "B"
+    ],
+    [
+     "burton-joyce-lions-1st-xi",
+     "Burton Joyce Lions 1st XI",
+     "C",
+     "B"
+    ],
+    [
+     "cavaliers-carrington-3rd-xi",
+     "Cavaliers & Carrington 3rd XI",
+     "B",
+     "B"
+    ],
+    [
+     "collingham-district-2nd-xi",
+     "Collingham & District 2nd XI",
+     "B",
+     "B"
+    ],
+    [
+     "fiskerton-thurgarton-1st-xi",
+     "Fiskerton & Thurgarton 1st XI",
+     "B",
+     "B"
+    ],
+    [
+     "flintham-1st-xi",
+     "Flintham 1st XI",
+     "A",
+     "B"
+    ],
+    [
+     "gedling-sherwood-2nd-xi",
+     "Gedling & Sherwood 2nd XI",
+     "C",
+     "B"
+    ],
+    [
+     "keyworth-1st-xi",
+     "Keyworth 1st XI",
+     "B",
+     "B"
+    ],
+    [
+     "plumtree-2nd-xi",
+     "Plumtree 2nd XI",
+     "A",
+     "B"
+    ],
+    [
+     "west-bridgfordians-2nd-xi",
+     "West Bridgfordians 2nd XI",
+     "B",
+     "B"
+    ]
+   ]
   },
   {
    "id": "c26",
@@ -68,7 +316,69 @@
    "sub": "Division C as played in 2026",
    "teams": 10,
    "players": 267,
-   "bytes": 750494
+   "bytes": 750494,
+   "team_list": [
+    [
+     "basford-mill-1st-xi",
+     "Basford Mill 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "bingham-1st-xi",
+     "Bingham 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "burton-joyce-lions-1st-xi",
+     "Burton Joyce Lions 1st XI",
+     "C",
+     "B"
+    ],
+    [
+     "gedling-sherwood-2nd-xi",
+     "Gedling & Sherwood 2nd XI",
+     "C",
+     "B"
+    ],
+    [
+     "gotham-village-1st-xi",
+     "Gotham Village 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "newark-ransome-marles-1st-xi",
+     "Newark Ransome & Marles 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "notts-arnold-amateur-2nd-xi",
+     "Notts & Arnold Amateur 2nd XI",
+     "C",
+     "C"
+    ],
+    [
+     "notts-unity-casuals-2nd-xi",
+     "Notts Unity Casuals 2nd XI",
+     "C",
+     "D"
+    ],
+    [
+     "radcliffe-on-trent-2nd-xi",
+     "Radcliffe-on-Trent 2nd XI",
+     "C",
+     "D"
+    ],
+    [
+     "ruddington-1st-xi",
+     "Ruddington 1st XI",
+     "C",
+     "C"
+    ]
+   ]
   },
   {
    "id": "c27",
@@ -82,7 +392,69 @@
    "sub": "Division C as it should look in 2027 (projected)",
    "teams": 10,
    "players": 235,
-   "bytes": 644998
+   "bytes": 644998,
+   "team_list": [
+    [
+     "basford-mill-1st-xi",
+     "Basford Mill 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "bingham-1st-xi",
+     "Bingham 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "chilwell-1st-xi",
+     "Chilwell 1st XI",
+     "D",
+     "C"
+    ],
+    [
+     "eastwood-town-1st-xi",
+     "Eastwood Town 1st XI",
+     "B",
+     "C"
+    ],
+    [
+     "gotham-village-1st-xi",
+     "Gotham Village 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "long-eaton-1st-xi",
+     "Long Eaton 1st XI",
+     "B",
+     "C"
+    ],
+    [
+     "newark-ransome-marles-1st-xi",
+     "Newark Ransome & Marles 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "notts-arnold-amateur-2nd-xi",
+     "Notts & Arnold Amateur 2nd XI",
+     "C",
+     "C"
+    ],
+    [
+     "ruddington-1st-xi",
+     "Ruddington 1st XI",
+     "C",
+     "C"
+    ],
+    [
+     "southwell-1st-xi",
+     "Southwell 1st XI",
+     "D",
+     "C"
+    ]
+   ]
   },
   {
    "id": "d26",
@@ -96,7 +468,69 @@
    "sub": "Division D as played in 2026",
    "teams": 10,
    "players": 251,
-   "bytes": 661701
+   "bytes": 661701,
+   "team_list": [
+    [
+     "east-bridgford-1st-xi",
+     "East Bridgford 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "caunton-1st-xi",
+     "Caunton 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "cavaliers-carrington-4th-xi",
+     "Cavaliers & Carrington 4th XI",
+     "D",
+     "E"
+    ],
+    [
+     "chilwell-1st-xi",
+     "Chilwell 1st XI",
+     "D",
+     "C"
+    ],
+    [
+     "clifton-village-2nd-xi",
+     "Clifton Village 2nd XI",
+     "D",
+     "E"
+    ],
+    [
+     "ellerslie-2nd-xi",
+     "Ellerslie 2nd XI",
+     "D",
+     "D"
+    ],
+    [
+     "farndon-1st-xi",
+     "Farndon 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "gedling-colliery-2nd-xi",
+     "Gedling Colliery 2nd XI",
+     "D",
+     "D"
+    ],
+    [
+     "southwell-1st-xi",
+     "Southwell 1st XI",
+     "D",
+     "C"
+    ],
+    [
+     "west-bridgford-legion-1st-xi",
+     "West Bridgford Legion 1st XI",
+     "D",
+     "D"
+    ]
+   ]
   },
   {
    "id": "d27",
@@ -110,7 +544,69 @@
    "sub": "Division D as it should look in 2027 (projected)",
    "teams": 10,
    "players": 284,
-   "bytes": 718602
+   "bytes": 718602,
+   "team_list": [
+    [
+     "east-bridgford-1st-xi",
+     "East Bridgford 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "calverton-2nd-xi",
+     "Calverton 2nd XI",
+     "E",
+     "D"
+    ],
+    [
+     "caunton-1st-xi",
+     "Caunton 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "ellerslie-2nd-xi",
+     "Ellerslie 2nd XI",
+     "D",
+     "D"
+    ],
+    [
+     "farndon-1st-xi",
+     "Farndon 1st XI",
+     "D",
+     "D"
+    ],
+    [
+     "gedling-colliery-2nd-xi",
+     "Gedling Colliery 2nd XI",
+     "D",
+     "D"
+    ],
+    [
+     "midlands-1st-xi",
+     "Midlands 1st XI",
+     "E",
+     "D"
+    ],
+    [
+     "notts-unity-casuals-2nd-xi",
+     "Notts Unity Casuals 2nd XI",
+     "C",
+     "D"
+    ],
+    [
+     "radcliffe-on-trent-2nd-xi",
+     "Radcliffe-on-Trent 2nd XI",
+     "C",
+     "D"
+    ],
+    [
+     "west-bridgford-legion-1st-xi",
+     "West Bridgford Legion 1st XI",
+     "D",
+     "D"
+    ]
+   ]
   },
   {
    "id": "e26",
@@ -124,7 +620,69 @@
    "sub": "Division E as played in 2026",
    "teams": 10,
    "players": 294,
-   "bytes": 776267
+   "bytes": 776267,
+   "team_list": [
+    [
+     "attenborough-3rd-xi",
+     "Attenborough 3rd XI",
+     "E",
+     "F"
+    ],
+    [
+     "bengal-united-1st-xi",
+     "Bengal United 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "bramcote-1st-xi",
+     "Bramcote 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "calverton-2nd-xi",
+     "Calverton 2nd XI",
+     "E",
+     "D"
+    ],
+    [
+     "kimberley-institute-3rd-xi",
+     "Kimberley Institute 3rd XI",
+     "E",
+     "E"
+    ],
+    [
+     "midlands-1st-xi",
+     "Midlands 1st XI",
+     "E",
+     "D"
+    ],
+    [
+     "oxton-1st-xi",
+     "Oxton 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "soar-valley-elsb-1st-xi",
+     "Soar Valley ELSB 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "thrumpton-1st-xi",
+     "Thrumpton 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "wollaton-3rd-xi",
+     "Wollaton 3rd XI",
+     "E",
+     "F"
+    ]
+   ]
   },
   {
    "id": "e27",
@@ -138,7 +696,69 @@
    "sub": "Division E as it should look in 2027 (projected)",
    "teams": 10,
    "players": 257,
-   "bytes": 691273
+   "bytes": 691273,
+   "team_list": [
+    [
+     "bengal-united-1st-xi",
+     "Bengal United 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "bramcote-1st-xi",
+     "Bramcote 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "cavaliers-carrington-4th-xi",
+     "Cavaliers & Carrington 4th XI",
+     "D",
+     "E"
+    ],
+    [
+     "cheers-cricket-nottingham-1st-xi",
+     "Cheers Cricket Nottingham 1st XI",
+     "F",
+     "E"
+    ],
+    [
+     "clifton-village-2nd-xi",
+     "Clifton Village 2nd XI",
+     "D",
+     "E"
+    ],
+    [
+     "kimberley-institute-3rd-xi",
+     "Kimberley Institute 3rd XI",
+     "E",
+     "E"
+    ],
+    [
+     "kinoulton-1st-xi",
+     "Kinoulton 1st XI",
+     "F",
+     "E"
+    ],
+    [
+     "oxton-1st-xi",
+     "Oxton 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "soar-valley-elsb-1st-xi",
+     "Soar Valley ELSB 1st XI",
+     "E",
+     "E"
+    ],
+    [
+     "thrumpton-1st-xi",
+     "Thrumpton 1st XI",
+     "E",
+     "E"
+    ]
+   ]
   },
   {
    "id": "f26",
@@ -152,7 +772,69 @@
    "sub": "Division F as played in 2026",
    "teams": 10,
    "players": 289,
-   "bytes": 748728
+   "bytes": 748728,
+   "team_list": [
+    [
+     "balderton-1st-xi",
+     "Balderton 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "caythorpe-3rd-xi",
+     "Caythorpe 3rd XI",
+     "F",
+     "G"
+    ],
+    [
+     "cheers-cricket-nottingham-1st-xi",
+     "Cheers Cricket Nottingham 1st XI",
+     "F",
+     "E"
+    ],
+    [
+     "fiskerton-thurgarton-2nd-xi",
+     "Fiskerton & Thurgarton 2nd XI",
+     "F",
+     "F"
+    ],
+    [
+     "hucknall-3rd-xi",
+     "Hucknall 3rd XI",
+     "F",
+     "F"
+    ],
+    [
+     "kinoulton-1st-xi",
+     "Kinoulton 1st XI",
+     "F",
+     "E"
+    ],
+    [
+     "lambley-village-1st-xi",
+     "Lambley Village 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "lowdham-1st-xi",
+     "Lowdham 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "plumtree-3rd-xi",
+     "Plumtree 3rd XI",
+     "F",
+     "G"
+    ],
+    [
+     "west-bridgfordians-3rd-xi",
+     "West Bridgfordians 3rd XI",
+     "F",
+     "F"
+    ]
+   ]
   },
   {
    "id": "f27",
@@ -166,7 +848,69 @@
    "sub": "Division F as it should look in 2027 (projected)",
    "teams": 10,
    "players": 288,
-   "bytes": 731902
+   "bytes": 731902,
+   "team_list": [
+    [
+     "attenborough-3rd-xi",
+     "Attenborough 3rd XI",
+     "E",
+     "F"
+    ],
+    [
+     "balderton-1st-xi",
+     "Balderton 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "beeston-toton-sycamore-1st-xi",
+     "Beeston & Toton Sycamore 1st XI",
+     "G",
+     "F"
+    ],
+    [
+     "fiskerton-thurgarton-2nd-xi",
+     "Fiskerton & Thurgarton 2nd XI",
+     "F",
+     "F"
+    ],
+    [
+     "hucknall-3rd-xi",
+     "Hucknall 3rd XI",
+     "F",
+     "F"
+    ],
+    [
+     "lambley-village-1st-xi",
+     "Lambley Village 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "lowdham-1st-xi",
+     "Lowdham 1st XI",
+     "F",
+     "F"
+    ],
+    [
+     "poplars-1st-xi",
+     "Poplars 1st XI",
+     "G",
+     "F"
+    ],
+    [
+     "west-bridgfordians-3rd-xi",
+     "West Bridgfordians 3rd XI",
+     "F",
+     "F"
+    ],
+    [
+     "wollaton-3rd-xi",
+     "Wollaton 3rd XI",
+     "E",
+     "F"
+    ]
+   ]
   },
   {
    "id": "g26",
@@ -180,7 +924,69 @@
    "sub": "Division G as played in 2026",
    "teams": 10,
    "players": 292,
-   "bytes": 731610
+   "bytes": 731610,
+   "team_list": [
+    [
+     "beeston-toton-sycamore-1st-xi",
+     "Beeston & Toton Sycamore 1st XI",
+     "G",
+     "F"
+    ],
+    [
+     "belvoir-2nd-xi",
+     "Belvoir 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "bramcote-2nd-xi",
+     "Bramcote 2nd XI",
+     "G",
+     "H"
+    ],
+    [
+     "coddington-winthorpe-1st-xi",
+     "Coddington & Winthorpe 1st XI",
+     "G",
+     "G"
+    ],
+    [
+     "gedling-sherwood-3rd-xi",
+     "Gedling & Sherwood 3rd XI",
+     "G",
+     "G"
+    ],
+    [
+     "gedling-colliery-3rd-xi",
+     "Gedling Colliery 3rd XI",
+     "G",
+     "G"
+    ],
+    [
+     "keyworth-2nd-xi",
+     "Keyworth 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "kirkby-portland-2nd-xi",
+     "Kirkby Portland 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "poplars-1st-xi",
+     "Poplars 1st XI",
+     "G",
+     "F"
+    ],
+    [
+     "wymeswold-1st-xi",
+     "Wymeswold 1st XI",
+     "G",
+     "H"
+    ]
+   ]
   },
   {
    "id": "g27",
@@ -194,7 +1000,69 @@
    "sub": "Division G as it should look in 2027 (projected)",
    "teams": 10,
    "players": 300,
-   "bytes": 733501
+   "bytes": 733501,
+   "team_list": [
+    [
+     "belvoir-2nd-xi",
+     "Belvoir 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "bottesford-leics-1st-xi",
+     "Bottesford, Leics 1st XI",
+     "H",
+     "G"
+    ],
+    [
+     "caythorpe-3rd-xi",
+     "Caythorpe 3rd XI",
+     "F",
+     "G"
+    ],
+    [
+     "coddington-winthorpe-1st-xi",
+     "Coddington & Winthorpe 1st XI",
+     "G",
+     "G"
+    ],
+    [
+     "gedling-sherwood-3rd-xi",
+     "Gedling & Sherwood 3rd XI",
+     "G",
+     "G"
+    ],
+    [
+     "gedling-colliery-3rd-xi",
+     "Gedling Colliery 3rd XI",
+     "G",
+     "G"
+    ],
+    [
+     "great-dalby-1st-xi",
+     "Great Dalby 1st XI",
+     "H",
+     "G"
+    ],
+    [
+     "keyworth-2nd-xi",
+     "Keyworth 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "kirkby-portland-2nd-xi",
+     "Kirkby Portland 2nd XI",
+     "G",
+     "G"
+    ],
+    [
+     "plumtree-3rd-xi",
+     "Plumtree 3rd XI",
+     "F",
+     "G"
+    ]
+   ]
   },
   {
    "id": "h26",
@@ -208,7 +1076,69 @@
    "sub": "Division H as played in 2026",
    "teams": 10,
    "players": 324,
-   "bytes": 783605
+   "bytes": 783605,
+   "team_list": [
+    [
+     "awsworth-1st-xi",
+     "Awsworth 1st XI",
+     "H",
+     "H"
+    ],
+    [
+     "bingham-2nd-xi",
+     "Bingham 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "bottesford-leics-1st-xi",
+     "Bottesford, Leics 1st XI",
+     "H",
+     "G"
+    ],
+    [
+     "great-dalby-1st-xi",
+     "Great Dalby 1st XI",
+     "H",
+     "G"
+    ],
+    [
+     "long-eaton-2nd-xi",
+     "Long Eaton 2nd XI",
+     "H",
+     "J"
+    ],
+    [
+     "midlands-2nd-xi",
+     "Midlands 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "newark-ransome-marles-2nd-xi",
+     "Newark Ransome & Marles 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "notts-arnold-amateur-3rd-xi",
+     "Notts & Arnold Amateur 3rd XI",
+     "H",
+     "H"
+    ],
+    [
+     "soar-valley-elsb-2nd-xi",
+     "Soar Valley ELSB 2nd XI",
+     "H",
+     "J"
+    ],
+    [
+     "whatton-and-aslockton-1st-xi",
+     "Whatton and Aslockton 1st XI",
+     "H",
+     "H"
+    ]
+   ]
   },
   {
    "id": "h27",
@@ -222,7 +1152,69 @@
    "sub": "Division H as it should look in 2027 (projected)",
    "teams": 10,
    "players": 352,
-   "bytes": 810349
+   "bytes": 810349,
+   "team_list": [
+    [
+     "awsworth-1st-xi",
+     "Awsworth 1st XI",
+     "H",
+     "H"
+    ],
+    [
+     "bingham-2nd-xi",
+     "Bingham 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "bramcote-2nd-xi",
+     "Bramcote 2nd XI",
+     "G",
+     "H"
+    ],
+    [
+     "gotham-village-2nd-xi",
+     "Gotham Village 2nd XI",
+     "J",
+     "H"
+    ],
+    [
+     "midlands-2nd-xi",
+     "Midlands 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "midlands-3rd-xi",
+     "Midlands 3rd XI",
+     "J",
+     "H"
+    ],
+    [
+     "newark-ransome-marles-2nd-xi",
+     "Newark Ransome & Marles 2nd XI",
+     "H",
+     "H"
+    ],
+    [
+     "notts-arnold-amateur-3rd-xi",
+     "Notts & Arnold Amateur 3rd XI",
+     "H",
+     "H"
+    ],
+    [
+     "whatton-and-aslockton-1st-xi",
+     "Whatton and Aslockton 1st XI",
+     "H",
+     "H"
+    ],
+    [
+     "wymeswold-1st-xi",
+     "Wymeswold 1st XI",
+     "G",
+     "H"
+    ]
+   ]
   },
   {
    "id": "j26",
@@ -236,7 +1228,69 @@
    "sub": "Division J as played in 2026",
    "teams": 10,
    "players": 326,
-   "bytes": 790008
+   "bytes": 790008,
+   "team_list": [
+    [
+     "basford-mill-2nd-xi",
+     "Basford Mill 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "burton-joyce-lions-2nd-xi",
+     "Burton Joyce Lions 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "chilwell-2nd-xi",
+     "Chilwell 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "claypole-1st-xi",
+     "Claypole 1st XI",
+     "J",
+     "K"
+    ],
+    [
+     "farndon-2nd-xi",
+     "Farndon 2nd XI",
+     "J",
+     "K"
+    ],
+    [
+     "gotham-village-2nd-xi",
+     "Gotham Village 2nd XI",
+     "J",
+     "H"
+    ],
+    [
+     "midlands-3rd-xi",
+     "Midlands 3rd XI",
+     "J",
+     "H"
+    ],
+    [
+     "ruddington-2nd-xi",
+     "Ruddington 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "west-bridgford-legion-2nd-xi",
+     "West Bridgford Legion 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "west-bridgfordians-4th-xi",
+     "West Bridgfordians 4th XI",
+     "J",
+     "J"
+    ]
+   ]
   },
   {
    "id": "j27",
@@ -250,7 +1304,69 @@
    "sub": "Division J as it should look in 2027 (projected)",
    "teams": 10,
    "players": 327,
-   "bytes": 771334
+   "bytes": 771334,
+   "team_list": [
+    [
+     "basford-mill-2nd-xi",
+     "Basford Mill 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "burton-joyce-lions-2nd-xi",
+     "Burton Joyce Lions 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "chilwell-2nd-xi",
+     "Chilwell 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "collingham-district-3rd-xi",
+     "Collingham & District 3rd XI",
+     "K",
+     "J"
+    ],
+    [
+     "flintham-2nd-xi",
+     "Flintham 2nd XI",
+     "K",
+     "J"
+    ],
+    [
+     "long-eaton-2nd-xi",
+     "Long Eaton 2nd XI",
+     "H",
+     "J"
+    ],
+    [
+     "ruddington-2nd-xi",
+     "Ruddington 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "soar-valley-elsb-2nd-xi",
+     "Soar Valley ELSB 2nd XI",
+     "H",
+     "J"
+    ],
+    [
+     "west-bridgford-legion-2nd-xi",
+     "West Bridgford Legion 2nd XI",
+     "J",
+     "J"
+    ],
+    [
+     "west-bridgfordians-4th-xi",
+     "West Bridgfordians 4th XI",
+     "J",
+     "J"
+    ]
+   ]
   },
   {
    "id": "k26",
@@ -264,7 +1380,69 @@
    "sub": "Division K as played in 2026",
    "teams": 10,
    "players": 332,
-   "bytes": 770370
+   "bytes": 770370,
+   "team_list": [
+    [
+     "east-bridgford-2nd-xi",
+     "East Bridgford 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "caythorpe-4th-xi",
+     "Caythorpe 4th XI",
+     "K",
+     "K"
+    ],
+    [
+     "collingham-district-3rd-xi",
+     "Collingham & District 3rd XI",
+     "K",
+     "J"
+    ],
+    [
+     "eastwood-town-2nd-xi",
+     "Eastwood Town 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "flintham-2nd-xi",
+     "Flintham 2nd XI",
+     "K",
+     "J"
+    ],
+    [
+     "keyworth-3rd-xi",
+     "Keyworth 3rd XI",
+     "K",
+     "L"
+    ],
+    [
+     "kimberley-institute-4th-xi",
+     "Kimberley Institute 4th XI",
+     "K",
+     "K"
+    ],
+    [
+     "sohani-nottingham-1st-xi",
+     "Sohani Nottingham 1st XI",
+     "K",
+     "L"
+    ],
+    [
+     "southwell-2nd-xi",
+     "Southwell 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "stapleford-1st-xi",
+     "Stapleford 1st XI",
+     "K",
+     "K"
+    ]
+   ]
   },
   {
    "id": "k27",
@@ -278,7 +1456,69 @@
    "sub": "Division K as it should look in 2027 (projected)",
    "teams": 10,
    "players": 322,
-   "bytes": 742764
+   "bytes": 742764,
+   "team_list": [
+    [
+     "east-bridgford-2nd-xi",
+     "East Bridgford 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "bingham-3rd-xi",
+     "Bingham 3rd XI",
+     "L",
+     "K"
+    ],
+    [
+     "caythorpe-4th-xi",
+     "Caythorpe 4th XI",
+     "K",
+     "K"
+    ],
+    [
+     "claypole-1st-xi",
+     "Claypole 1st XI",
+     "J",
+     "K"
+    ],
+    [
+     "eastwood-town-2nd-xi",
+     "Eastwood Town 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "farndon-2nd-xi",
+     "Farndon 2nd XI",
+     "J",
+     "K"
+    ],
+    [
+     "kimberley-institute-4th-xi",
+     "Kimberley Institute 4th XI",
+     "K",
+     "K"
+    ],
+    [
+     "southwell-2nd-xi",
+     "Southwell 2nd XI",
+     "K",
+     "K"
+    ],
+    [
+     "stapleford-1st-xi",
+     "Stapleford 1st XI",
+     "K",
+     "K"
+    ],
+    [
+     "trent-bridge-1st-xi",
+     "Trent Bridge 1st XI",
+     "L",
+     "K"
+    ]
+   ]
   },
   {
    "id": "l26",
@@ -292,7 +1532,69 @@
    "sub": "Division L as played in 2026",
    "teams": 10,
    "players": 310,
-   "bytes": 756290
+   "bytes": 756290,
+   "team_list": [
+    [
+     "balderton-2nd-xi",
+     "Balderton 2nd XI",
+     "L",
+     "M"
+    ],
+    [
+     "bingham-3rd-xi",
+     "Bingham 3rd XI",
+     "L",
+     "K"
+    ],
+    [
+     "calverton-3rd-xi",
+     "Calverton 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "ellerslie-3rd-xi",
+     "Ellerslie 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "hoveringham-2nd-xi",
+     "Hoveringham 2nd XI",
+     "L",
+     "L"
+    ],
+    [
+     "kinoulton-2nd-xi",
+     "Kinoulton 2nd XI",
+     "L",
+     "L"
+    ],
+    [
+     "radcliffe-on-trent-3rd-xi",
+     "Radcliffe-on-Trent 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "thrumpton-2nd-xi",
+     "Thrumpton 2nd XI",
+     "L",
+     "L"
+    ],
+    [
+     "trent-bridge-1st-xi",
+     "Trent Bridge 1st XI",
+     "L",
+     "K"
+    ],
+    [
+     "wollaton-4th-xi",
+     "Wollaton 4th XI",
+     "L",
+     "M"
+    ]
+   ]
   },
   {
    "id": "l27",
@@ -306,7 +1608,69 @@
    "sub": "Division L as it should look in 2027 (projected)",
    "teams": 10,
    "players": 316,
-   "bytes": 738412
+   "bytes": 738412,
+   "team_list": [
+    [
+     "calverton-3rd-xi",
+     "Calverton 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "ellerslie-3rd-xi",
+     "Ellerslie 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "hoveringham-2nd-xi",
+     "Hoveringham 2nd XI",
+     "L",
+     "L"
+    ],
+    [
+     "hucknall-4th-xi",
+     "Hucknall 4th XI",
+     "M",
+     "L"
+    ],
+    [
+     "keyworth-3rd-xi",
+     "Keyworth 3rd XI",
+     "K",
+     "L"
+    ],
+    [
+     "kinoulton-2nd-xi",
+     "Kinoulton 2nd XI",
+     "L",
+     "L"
+    ],
+    [
+     "madni-2nd-xi",
+     "Madni 2nd XI",
+     "M",
+     "L"
+    ],
+    [
+     "radcliffe-on-trent-3rd-xi",
+     "Radcliffe-on-Trent 3rd XI",
+     "L",
+     "L"
+    ],
+    [
+     "sohani-nottingham-1st-xi",
+     "Sohani Nottingham 1st XI",
+     "K",
+     "L"
+    ],
+    [
+     "thrumpton-2nd-xi",
+     "Thrumpton 2nd XI",
+     "L",
+     "L"
+    ]
+   ]
   },
   {
    "id": "m26",
@@ -320,7 +1684,69 @@
    "sub": "Division M as played in 2026",
    "teams": 10,
    "players": 361,
-   "bytes": 810414
+   "bytes": 810414,
+   "team_list": [
+    [
+     "beeston-toton-sycamore-2nd-xi",
+     "Beeston & Toton Sycamore 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "bottesford-leics-2nd-xi",
+     "Bottesford, Leics 2nd XI",
+     "M",
+     "N"
+    ],
+    [
+     "byron-abbey-1st-xi",
+     "Byron Abbey 1st XI",
+     "M",
+     "M"
+    ],
+    [
+     "gedling-sherwood-4th-xi",
+     "Gedling & Sherwood 4th XI",
+     "M",
+     "M"
+    ],
+    [
+     "hucknall-4th-xi",
+     "Hucknall 4th XI",
+     "M",
+     "L"
+    ],
+    [
+     "lowdham-2nd-xi",
+     "Lowdham 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "madni-2nd-xi",
+     "Madni 2nd XI",
+     "M",
+     "L"
+    ],
+    [
+     "notts-arnold-amateur-4th-xi",
+     "Notts & Arnold Amateur 4th XI",
+     "M",
+     "N"
+    ],
+    [
+     "trent-bridge-2nd-xi",
+     "Trent Bridge 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "wymeswold-2nd-xi",
+     "Wymeswold 2nd XI",
+     "M",
+     "M"
+    ]
+   ]
   },
   {
    "id": "m27",
@@ -334,7 +1760,69 @@
    "sub": "Division M as it should look in 2027 (projected)",
    "teams": 10,
    "players": 332,
-   "bytes": 757745
+   "bytes": 757745,
+   "team_list": [
+    [
+     "balderton-2nd-xi",
+     "Balderton 2nd XI",
+     "L",
+     "M"
+    ],
+    [
+     "beeston-toton-sycamore-2nd-xi",
+     "Beeston & Toton Sycamore 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "byron-abbey-1st-xi",
+     "Byron Abbey 1st XI",
+     "M",
+     "M"
+    ],
+    [
+     "coddington-winthorpe-2nd-xi",
+     "Coddington & Winthorpe 2nd XI",
+     "N",
+     "M"
+    ],
+    [
+     "gedling-sherwood-4th-xi",
+     "Gedling & Sherwood 4th XI",
+     "M",
+     "M"
+    ],
+    [
+     "lowdham-2nd-xi",
+     "Lowdham 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "trent-bridge-2nd-xi",
+     "Trent Bridge 2nd XI",
+     "M",
+     "M"
+    ],
+    [
+     "whatton-and-aslockton-2nd-xi",
+     "Whatton and Aslockton 2nd XI",
+     "N",
+     "M"
+    ],
+    [
+     "wollaton-4th-xi",
+     "Wollaton 4th XI",
+     "L",
+     "M"
+    ],
+    [
+     "wymeswold-2nd-xi",
+     "Wymeswold 2nd XI",
+     "M",
+     "M"
+    ]
+   ]
   },
   {
    "id": "n26",
@@ -348,7 +1836,81 @@
    "sub": "Division N as played in 2026",
    "teams": 12,
    "players": 371,
-   "bytes": 771765
+   "bytes": 771765,
+   "team_list": [
+    [
+     "attenborough-4th-xi",
+     "Attenborough 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "bingham-4th-xi",
+     "Bingham 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "caythorpe-5th-xi",
+     "Caythorpe 5th XI",
+     "N",
+     "N"
+    ],
+    [
+     "coddington-winthorpe-2nd-xi",
+     "Coddington & Winthorpe 2nd XI",
+     "N",
+     "M"
+    ],
+    [
+     "collingham-district-4th-xi",
+     "Collingham & District 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "keyworth-4th-xi",
+     "Keyworth 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "long-eaton-3rd-xi",
+     "Long Eaton 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "newark-ransome-marles-3rd-xi",
+     "Newark Ransome & Marles 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "oxton-2nd-xi",
+     "Oxton 2nd XI",
+     "N",
+     "N"
+    ],
+    [
+     "thrumpton-3rd-xi",
+     "Thrumpton 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "west-bridgfordians-5th-xi",
+     "West Bridgfordians 5th XI",
+     "N",
+     "N"
+    ],
+    [
+     "whatton-and-aslockton-2nd-xi",
+     "Whatton and Aslockton 2nd XI",
+     "N",
+     "M"
+    ]
+   ]
   },
   {
    "id": "n27",
@@ -362,7 +1924,81 @@
    "sub": "Division N as it should look in 2027 (projected)",
    "teams": 12,
    "players": 400,
-   "bytes": 811056
+   "bytes": 811056,
+   "team_list": [
+    [
+     "attenborough-4th-xi",
+     "Attenborough 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "bingham-4th-xi",
+     "Bingham 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "bottesford-leics-2nd-xi",
+     "Bottesford, Leics 2nd XI",
+     "M",
+     "N"
+    ],
+    [
+     "caythorpe-5th-xi",
+     "Caythorpe 5th XI",
+     "N",
+     "N"
+    ],
+    [
+     "collingham-district-4th-xi",
+     "Collingham & District 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "keyworth-4th-xi",
+     "Keyworth 4th XI",
+     "N",
+     "N"
+    ],
+    [
+     "long-eaton-3rd-xi",
+     "Long Eaton 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "newark-ransome-marles-3rd-xi",
+     "Newark Ransome & Marles 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "notts-arnold-amateur-4th-xi",
+     "Notts & Arnold Amateur 4th XI",
+     "M",
+     "N"
+    ],
+    [
+     "oxton-2nd-xi",
+     "Oxton 2nd XI",
+     "N",
+     "N"
+    ],
+    [
+     "thrumpton-3rd-xi",
+     "Thrumpton 3rd XI",
+     "N",
+     "N"
+    ],
+    [
+     "west-bridgfordians-5th-xi",
+     "West Bridgfordians 5th XI",
+     "N",
+     "N"
+    ]
+   ]
   },
   {
    "id": "dgr26",
@@ -376,7 +2012,51 @@
    "sub": "Development Green as played in 2026",
    "teams": 7,
    "players": 196,
-   "bytes": 419927
+   "bytes": 419927,
+   "team_list": [
+    [
+     "belvoir-development-xi",
+     "Belvoir Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "caythorpe-development-xi",
+     "Caythorpe Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "coddington-winthorpe-development-xi",
+     "Coddington & Winthorpe Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "farndon-3rd-xi",
+     "Farndon 3rd XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "keyworth-5th-xi",
+     "Keyworth 5th XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "plumtree-development-xi",
+     "Plumtree Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "west-bridgfordians-6th-xi",
+     "West Bridgfordians 6th XI",
+     "DGR",
+     "DGR"
+    ]
+   ]
   },
   {
    "id": "dgr27",
@@ -390,7 +2070,51 @@
    "sub": "Development Green as it should look in 2027 (projected)",
    "teams": 7,
    "players": 196,
-   "bytes": 419962
+   "bytes": 419962,
+   "team_list": [
+    [
+     "belvoir-development-xi",
+     "Belvoir Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "caythorpe-development-xi",
+     "Caythorpe Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "coddington-winthorpe-development-xi",
+     "Coddington & Winthorpe Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "farndon-3rd-xi",
+     "Farndon 3rd XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "keyworth-5th-xi",
+     "Keyworth 5th XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "plumtree-development-xi",
+     "Plumtree Development XI",
+     "DGR",
+     "DGR"
+    ],
+    [
+     "west-bridgfordians-6th-xi",
+     "West Bridgfordians 6th XI",
+     "DGR",
+     "DGR"
+    ]
+   ]
   },
   {
    "id": "dgo26",
@@ -404,7 +2128,57 @@
    "sub": "Development Gold as played in 2026",
    "teams": 8,
    "players": 195,
-   "bytes": 401266
+   "bytes": 401266,
+   "team_list": [
+    [
+     "clifton-village-3rd-xi",
+     "Clifton Village 3rd XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "ellerslie-4th-xi",
+     "Ellerslie 4th XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gedling-sherwood-5th-xi",
+     "Gedling & Sherwood 5th XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gedling-colliery-development-xi",
+     "Gedling Colliery Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gotham-village-development-xi",
+     "Gotham Village Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "kegworth-town-development-xi",
+     "Kegworth Town Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "notts-arnold-amateur-development-xi",
+     "Notts & Arnold Amateur Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "wollaton-development-xi",
+     "Wollaton Development XI",
+     "DGO",
+     "DGO"
+    ]
+   ]
   },
   {
    "id": "dgo27",
@@ -418,7 +2192,57 @@
    "sub": "Development Gold as it should look in 2027 (projected)",
    "teams": 8,
    "players": 195,
-   "bytes": 401301
+   "bytes": 401301,
+   "team_list": [
+    [
+     "clifton-village-3rd-xi",
+     "Clifton Village 3rd XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "ellerslie-4th-xi",
+     "Ellerslie 4th XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gedling-sherwood-5th-xi",
+     "Gedling & Sherwood 5th XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gedling-colliery-development-xi",
+     "Gedling Colliery Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "gotham-village-development-xi",
+     "Gotham Village Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "kegworth-town-development-xi",
+     "Kegworth Town Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "notts-arnold-amateur-development-xi",
+     "Notts & Arnold Amateur Development XI",
+     "DGO",
+     "DGO"
+    ],
+    [
+     "wollaton-development-xi",
+     "Wollaton Development XI",
+     "DGO",
+     "DGO"
+    ]
+   ]
   }
  ],
  "order": [

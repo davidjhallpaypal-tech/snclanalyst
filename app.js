@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var $app = document.getElementById("app");
-  var S = { idx: null, cache: {}, lg: null, D: null, byKey: null, teamById: null, f27: {} };
+  var S = { idx: null, cache: {}, lg: null, D: null, byKey: null, teamById: null, f27: {}, season: 2026, leaders: null, search: null, leadTab: "runs" };
   var ASSET_BASE = (function () {
     var el = document.currentScript || document.querySelector('script[src$="app.js"]');
     if (el && el.src) return el.src.replace(/app\.js(\?.*)?$/, "");
@@ -27,9 +27,11 @@
 
   /* ---------- routing ---------- */
   function parse() {
-    var h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
     var p = (location.hash || "").replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    if (p[0] === "" || p[0] === "home") return { page: "home" };
     if (p[0] === "about") return { page: "about" };
+    if (p[0] === "divisions" || p[0] === "teams" || p[0] === "players") return { page: p[0] };
+    if (p[0] === "scout") return { page: "scout", lg: "", team: "", pk: "", tab: "" };
     return { page: "scout", lg: p[0] || "", team: p[1] || "", pk: p[2] || "", tab: p[3] || "" };
   }
   function go(lg, team, pk, tab) {
@@ -223,7 +225,7 @@
     var L = D.league, ts = f27Teams(D), f = S.f27[L.id] || "";
     var names = {}; ts.forEach(function (t) { names[t.name] = 1; });
     var np = D.players.filter(function (p) { return names[p.team]; }).length;
-    var h = '<div class="hero"><h1>' + esc(L.label) + '</h1><div class="sub">' + esc(L.sub) + "</div>" +
+    var h = '<div class="hero photo" style="background-image:linear-gradient(90deg,rgba(1,55,59,.95),rgba(1,55,59,.6)),url(img/pavilion-800.webp)"><h1>' + esc(L.label) + '</h1><div class="sub">' + esc(L.sub) + "</div>" +
       '<div class="chips"><span class="chip lime">' + ts.length + ' teams</span><span class="chip">' + np + ' players</span>' + (f ? '<span class="chip">Filtered: ' + esc(divName(f)) + " in 2027</span>" : "") + "</div></div>";
     h += '<p class="hint">Pick a team below, or search for a player above.</p><div class="teamgrid">' + ts.map(function (t) {
       var nb = D.players.filter(function (p) { return p.team === t.name; }).length;
@@ -349,7 +351,7 @@
   }
 
   function aboutView() {
-    return '<div class="card about"><h2>About SNCL Analyst</h2>' +
+    return '<img class="banner" src="img/pavilion-800.webp" srcset="img/pavilion-800.webp 800w, img/pavilion-1400.webp 1400w" sizes="(min-width:1000px) 980px, 100vw" alt="A village cricket pavilion beside the pitch" width="800" height="450"><div class="card about"><h2>About SNCL Analyst</h2>' +
       "<p>SNCL Analyst is a scouting notebook for club cricketers. Pick a league, a team and a player to see how a batter gets out, where a bowler takes his wickets, and how to play each of them. It is independent analysis of public scorecards. It is not an official league or club product and is not affiliated with or endorsed by any league or club.</p>" +
       "<h2>Where the data comes from</h2><ul><li>Every figure is built from the public Play-Cricket scorecards of the 2026 season: runs, balls, boundaries, how out, bowler, fielder, fall of wickets and bowling figures.</li><li>The analysis covers every South Notts Cricket League division in 2026 (Divisions A to N, plus Development Green and Development Gold), and a projected 2027 version of each.</li></ul>" +
       "<h2>What it can't tell you</h2><ul><li><b>No ball-by-ball and no wagon wheels.</b> Scorecards don't show where a batter hits it or where he was caught. So there are no scoring-zone or fielding-position plans. Advice is based on how, when and to whom a batter got out.</li>" +
@@ -363,17 +365,212 @@
       "<li>The real league can differ: some divisions are different sizes, and clubs can decline promotion or be kept apart from their own other sides. This view uses the simple rule everywhere.</li>" +
       "<li>Final 2026 positions were worked out by adding up the points on every scorecard. Any points deductions or club decisions made outside the scorecards aren't included, so the real 2027 line-ups may differ.</li>" +
       "<li>Players who join, leave or move between sides in the winter aren't reflected. Figures for promoted and relegated teams come from a different division, so they may overstate or understate how a player goes in his new league.</li></ul>" +
-      "<h2>Reading the charts</h2><ul><li>Dark bars are the player; grey bars are the league baseline. Red or green means well above or below the league rate.</li></ul></div>";
+      "<h2>Reading the charts</h2><ul><li>Dark bars are the player; grey bars are the league baseline. Red or green means well above or below the league rate.</li></ul>" +
+      "<h2>Season leaders</h2><ul><li>The leaders panel on the home page covers 2026 across every division. Batting average needs at least 10 innings, bowling average at least 15 wickets and economy at least 60 overs. Divisions differ in strength, so a figure in one division isn't directly comparable with another.</li></ul>" +
+      '<h2>Photo credits</h2><ul><li>Cricket photographs by Acabashi on Wikimedia Commons, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>: <a href="https://commons.wikimedia.org/wiki/File:Eastons_CC_v_Epping_Foresters_CC_at_Little_Easton,_Essex,_England_009.jpg" rel="noopener">home page</a>, <a href="https://commons.wikimedia.org/wiki/File:Eastons_CC_v_Epping_Foresters_CC_at_Little_Easton,_Essex,_England_027.jpg" rel="noopener">pavilion</a> and <a href="https://commons.wikimedia.org/wiki/File:Hatfield_Heath_CC_v._Netteswell_CC_on_Hatfield_Heath_village_green,_Essex,_England_07.jpg" rel="noopener">batter</a>. They were cropped and compressed for this site. They show Essex village cricket, not South Notts clubs.</li></ul></div>';
+  }
+
+  /* ---------- homepage, divisions, teams, players ---------- */
+  var DEV = { DGR: "Development Green", DGO: "Development Gold" };
+  function yy(season) { return String(season).slice(2); }
+  function leagueUrl(div, season) { var l = lgFor(season, div); return "#/" + (l ? l.id : "d27"); }
+  function icon(name) {
+    if (name === "search") return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  }
+  function seasonToggle() {
+    return '<div class="seg" role="tablist" aria-label="Season">' +
+      '<button class="' + (S.season === 2026 ? "on" : "") + '" data-sn="2026" role="tab" aria-selected="' + (S.season === 2026) + '">2026 as played</button>' +
+      '<button class="' + (S.season === 2027 ? "on" : "") + '" data-sn="2027" role="tab" aria-selected="' + (S.season === 2027) + '">Projected 2027</button></div>';
+  }
+  function divButtons() {
+    var order = S.idx.order || [], pyr = order.filter(function (d) { return !DEV[d]; });
+    var h = '<div class="divgrid">' + pyr.map(function (d) {
+      return '<a class="dbtn" href="' + leagueUrl(d, S.season) + '" aria-label="' + esc(divName(d)) + '">' + esc(d) + "</a>";
+    }).join("") + "</div>";
+    h += '<p class="mini">Development divisions</p><div class="devgrid">' + order.filter(function (d) { return DEV[d]; }).map(function (d) {
+      return '<a class="dbtn wide" href="' + leagueUrl(d, S.season) + '">' + esc(DEV[d]) + "</a>";
+    }).join("") + "</div>";
+    return h;
+  }
+  function exploreBlock() {
+    return '<section class="explore"><div class="explore-in"><h2 class="disp">Explore the divisions</h2><div class="explore-body">' +
+      seasonToggle() + divButtons() + "</div></div></section>";
+  }
+  var LEAD_TABS = [["runs", "Runs", "Most runs"], ["wickets", "Wickets", "Most wickets"], ["batavg", "Bat avg", "Best batting average"], ["bowlavg", "Bowl avg", "Best bowling average"], ["economy", "Economy", "Best economy"]];
+  function leaderFigure(tab, v) { return tab === "batavg" ? Number(v).toFixed(1) : tab === "bowlavg" || tab === "economy" ? Number(v).toFixed(2) : String(v); }
+  function leaderRule(tab, R) {
+    if (tab === "batavg") return "Minimum " + R.bat_inns + " innings.";
+    if (tab === "bowlavg") return "Minimum " + R.bowl_wkts + " wickets.";
+    if (tab === "economy") return "Minimum " + R.bowl_overs + " overs.";
+    return "";
+  }
+  function leadersPanel() {
+    var L = S.leaders; if (!L) return '<section class="leaders"><p class="loading dark">Loading leaders…</p></section>';
+    var tab = S.leadTab, rows = L[tab] || [], bowl = tab === "wickets" || tab === "bowlavg" || tab === "economy";
+    var h = '<section class="leaders" id="leaders"><h2 class="disp">2026 season <span>leaders</span></h2><p class="lsub">Across all divisions, 2026 as played.</p>' +
+      '<div class="ltabs" role="tablist">' + LEAD_TABS.map(function (t) { return '<button class="ltab' + (t[0] === tab ? " on" : "") + '" data-lt="' + t[0] + '" role="tab" aria-selected="' + (t[0] === tab) + '">' + esc(t[1]) + "</button>"; }).join("") + "</div>" +
+      '<ol class="llist">' + rows.map(function (r, i) {
+        var href = "#/" + r.lg + "/" + encodeURIComponent(r.t) + "/" + encodeURIComponent(r.k) + "/" + (bowl ? "bowl" : "bat");
+        return '<li><a href="' + href + '"><span class="rk">' + (i + 1) + '</span><span class="who"><b>' + esc(r.n) + "</b><small>" + esc(r.tm) + " · " + esc(divName(r.d)) + " · " + esc(r.sub) + '</small></span><span class="fig">' + esc(leaderFigure(tab, r.v)) + "</span></a></li>";
+      }).join("") + "</ol>" +
+      '<p class="lnote">' + esc(LEAD_TABS.filter(function (t) { return t[0] === tab; })[0][2]) + ". " + esc(leaderRule(tab, L.rules)) + " Figures are not adjusted for the strength of each division.</p></section>";
+    return h;
+  }
+  function searchBox(ph, cls) {
+    return '<form class="hsearch ' + (cls || "") + '" id="hsForm" role="search" autocomplete="off"><span class="mag">' + icon("search") + '</span>' +
+      '<input id="hsIn" type="search" placeholder="' + esc(ph || (window.innerWidth < 480 ? "Players, teams or divisions" : "Search players, teams or divisions")) + '" aria-label="Search players, teams or divisions" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="hsOpts">' +
+      '<button class="go-btn" type="submit" aria-label="Search">' + icon("arrow") + '</button><div class="opts hsopts" id="hsOpts" role="listbox" hidden></div></form>';
+  }
+  function homeView() {
+    return '<section class="hhero"><div class="hhero-text"><p class="kicker">South Nottinghamshire Cricket League</p>' +
+      '<h1 class="disp">Local cricket,<br>in numbers.</h1>' + searchBox() + "</div>" +
+      '<div class="hhero-photo"><img src="img/hero-1100.webp" srcset="img/hero-640.webp 640w, img/hero-1100.webp 1100w, img/hero-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1100" height="629" alt="A bowler follows through as the batter and wicketkeeper wait, at a village cricket match" fetchpriority="high"></div></section>' +
+      '<div class="lower">' + exploreBlock() + leadersPanel() + "</div>";
+  }
+  function pageHeader(title, sub, img) {
+    return '<div class="phead" style="background-image:linear-gradient(90deg,rgba(1,55,59,.94),rgba(1,55,59,.62)),url(img/' + img + '-1400.webp)"><h1 class="disp">' + esc(title) + "</h1><p>" + esc(sub) + "</p></div>";
+  }
+  function divisionsView() {
+    var pyr = (S.idx.order || []);
+    return pageHeader("Divisions", "Every South Notts division, 2026 as played or projected for 2027.", "pavilion") +
+      '<div class="page-tools">' + seasonToggle() + "</div>" +
+      '<div class="teamgrid">' + pyr.map(function (d) {
+        var l = lgFor(S.season, d); if (!l) return "";
+        return '<a class="tcard dlink" href="#/' + l.id + '"><b>' + esc(divName(d)) + (S.season === 2027 ? " (2027)" : "") + "</b><small>" + l.teams + " teams · " + l.players + " players</small></a>";
+      }).join("") + "</div>";
+  }
+  function teamsView() {
+    var order = S.idx.order || [];
+    return pageHeader("Teams", "Every team in every division. Tap a team for its batters and bowlers.", "batter") +
+      '<div class="page-tools">' + seasonToggle() + "</div>" +
+      order.map(function (d) {
+        var l = lgFor(S.season, d); if (!l) return "";
+        return '<div class="card"><h2>' + esc(divName(d)) + (S.season === 2027 ? " (2027)" : "") + '</h2><div class="chipgrid">' + l.team_list.map(function (t) {
+          return '<a class="tlink" href="#/' + l.id + "/" + encodeURIComponent(t[0]) + '">' + esc(t[1]) + "</a>";
+        }).join("") + "</div></div>";
+      }).join("");
+  }
+  function playersView() {
+    return pageHeader("Players", "Search any batter or bowler in the league. Ordered by runs and wickets.", "batter") +
+      '<div class="page-tools"><div class="pl-search">' + searchBox("Search players by name", "inline") + "</div></div>" + '<div class="lowerp">' + leadersPanel() + "</div>";
+  }
+
+  /* ---------- search (players, teams, divisions) ---------- */
+  function loadSearch() {
+    if (S.search) return Promise.resolve(S.search);
+    return fetch(ASSET_BASE + "data/search.json").then(function (r) { return r.json(); }).then(function (a) { S.search = a; return a; });
+  }
+  function loadLeaders() {
+    if (S.leaders) return Promise.resolve(S.leaders);
+    return fetch(ASSET_BASE + "data/leaders.json").then(function (r) { return r.json(); }).then(function (a) { S.leaders = a; return a; });
+  }
+  function teamLeague(teamId, season) {
+    var ls = S.idx.leagues.filter(function (l) { return l.season === season && l.team_list.some(function (t) { return t[0] === teamId; }); });
+    return ls[0] || null;
+  }
+  function norm(x) { return String(x || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function searchResults(q, playersOnly) {
+    q = norm(q); var out = [];
+    if (!q) return out;
+    var toks = q.split(" ");
+    var all = function (hay) { hay = norm(hay); return toks.every(function (t) { return hay.indexOf(t) >= 0; }); };
+    if (!playersOnly) {
+      (S.idx.order || []).forEach(function (d) {
+        var nm = divName(d);
+        if (all(nm) || q === norm(d) || q === "div " + norm(d) || q === "division " + norm(d)) out.push({ kind: "Division", label: nm, sub: (S.season === 2027 ? "Projected 2027" : "2026 as played"), href: leagueUrl(d, S.season) });
+      });
+      var seen = {};
+      S.idx.leagues.filter(function (l) { return l.season === S.season; }).forEach(function (l) {
+        l.team_list.forEach(function (t) {
+          if (seen[t[0]] || !all(t[1])) return; seen[t[0]] = 1;
+          out.push({ kind: "Team", label: t[1], sub: divName(l.div), href: "#/" + l.id + "/" + encodeURIComponent(t[0]) });
+        });
+      });
+    }
+    if (S.search) {
+      var pl = [];
+      for (var i = 0; i < S.search.length && pl.length < 400; i++) {
+        var r = S.search[i];
+        if (all(r[0])) pl.push(r);
+      }
+      pl.sort(function (a, b) {
+        var ea = norm(a[0]).indexOf(q) === 0 ? 0 : 1, eb = norm(b[0]).indexOf(q) === 0 ? 0 : 1;
+        return ea - eb || (b[5] + 10 * b[6]) - (a[5] + 10 * a[6]);
+      });
+      pl.slice(0, 8).forEach(function (r) {
+        var l = teamLeague(r[2], S.season) || teamLeague(r[2], 2026);
+        if (!l) return;
+        var bits = []; if (r[5]) bits.push(r[5] + " runs"); if (r[6]) bits.push(r[6] + " wkts");
+        out.push({ kind: "Player", label: r[0], sub: r[1] + " · " + divName(l.div) + (bits.length ? " · " + bits.join(", ") : ""),
+          href: "#/" + l.id + "/" + encodeURIComponent(r[2]) + "/" + encodeURIComponent(r[4]) + "/" + (r[5] ? "bat" : "bowl") });
+      });
+    }
+    return out;
+  }
+  function wireSearch(playersOnly) {
+    var form = document.getElementById("hsForm"); if (!form) return;
+    var inp = document.getElementById("hsIn"), box = document.getElementById("hsOpts"), act = -1, shown = [];
+    function draw() {
+      shown = searchResults(inp.value, playersOnly); act = -1;
+      if (!inp.value.trim()) { box.hidden = true; return; }
+      box.innerHTML = shown.length ? shown.map(function (r, i) {
+        return '<a class="opt" role="option" href="' + esc(r.href) + '" data-i="' + i + '"><span><span class="t">' + esc(r.label) + '</span><span class="tm">' + esc(r.sub) + "</span></span><small>" + esc(r.kind) + "</small></a>";
+      }).join("") : '<div class="nores">' + (S.search ? "Nothing matches that." : "Searching…") + "</div>";
+      box.hidden = false;
+    }
+    function ensure() { if (!S.search) loadSearch().then(draw).catch(function () {}); }
+    inp.onfocus = ensure; inp.oninput = function () { ensure(); draw(); };
+    inp.onkeydown = function (e) {
+      var os = box.querySelectorAll(".opt");
+      if (e.key === "ArrowDown") { act = Math.min(os.length - 1, act + 1); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { act = Math.max(0, act - 1); e.preventDefault(); }
+      else if (e.key === "Escape") { box.hidden = true; return; }
+      else return;
+      os.forEach(function (o, i) { o.classList.toggle("act", i === act); if (i === act) o.scrollIntoView({ block: "nearest" }); });
+    };
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var go1 = function () { var r = shown[act < 0 ? 0 : act]; if (r) { box.hidden = true; location.hash = r.href; } else draw(); };
+      if (S.search) { shown = searchResults(inp.value, playersOnly); go1(); } else loadSearch().then(function () { shown = searchResults(inp.value, playersOnly); go1(); });
+    };
+    box.addEventListener("click", function () { box.hidden = true; });
+    document.addEventListener("click", function h(e) {
+      if (!document.body.contains(form)) { document.removeEventListener("click", h); return; }
+      if (!e.target.closest(".hsearch")) box.hidden = true;
+    });
+  }
+  function wireHome(playersOnly) {
+    $app.querySelectorAll("[data-sn]").forEach(function (b) { b.onclick = function () { S.season = +b.dataset.sn; render(); }; });
+    $app.querySelectorAll("[data-lt]").forEach(function (b) {
+      b.onclick = function () {
+        S.leadTab = b.dataset.lt;
+        var el = document.getElementById("leaders"), tmp = document.createElement("div"); tmp.innerHTML = leadersPanel();
+        el.parentNode.replaceChild(tmp.firstChild, el); wireHome(playersOnly);
+      };
+    });
+    wireSearch(playersOnly);
+  }
+  function renderStatic(r) {
+    var done = function (html, title) {
+      $app.innerHTML = html; document.title = title; wireHome(r.page === "players"); window.scrollTo(0, 0);
+    };
+    if (r.page === "home" || r.page === "players") {
+      var draw = function () { done(r.page === "home" ? homeView() : '<div class="wrap page">' + playersView() + "</div>", r.page === "home" ? "SNCL Analyst: local cricket, in numbers" : "Players - SNCL Analyst"); };
+      draw(); loadLeaders().then(function () { if (parse().page === r.page) draw(); });
+    } else if (r.page === "divisions") done('<div class="wrap page">' + divisionsView() + "</div>", "Divisions - SNCL Analyst");
+    else done('<div class="wrap page">' + teamsView() + "</div>", "Teams - SNCL Analyst");
   }
 
   /* ---------- main render ---------- */
   function render() {
     var r = parse();
-    document.getElementById("nav-about").classList.toggle("on", r.page === "about");
-    document.getElementById("nav-scout").classList.toggle("on", r.page !== "about");
-    if (r.page === "about") { $app.innerHTML = aboutView(); window.scrollTo(0, 0); document.title = "About - SNCL Analyst"; return; }
+    ["divisions", "teams", "players", "scout"].forEach(function (n) { document.getElementById("nav-" + n).classList.toggle("on", r.page === n); });
+    document.body.classList.toggle("is-home", r.page === "home");
+    if (r.page === "about") { $app.innerHTML = '<div class="wrap page">' + aboutView() + "</div>"; window.scrollTo(0, 0); document.title = "About - SNCL Analyst"; return; }
+    if (r.page !== "scout") { renderStatic(r); return; }
     var lg = r.lg && S.idx.leagues.some(function (l) { return l.id === r.lg; }) ? r.lg : (S.idx.default || S.idx.leagues[0].id);
-    $app.innerHTML = '<p class="loading">Loading ' + esc(lg) + "…</p>";
+    $app.innerHTML = '<div class="wrap page"><p class="loading">Loading ' + esc(lg) + "…</p></div>";
     loadLeague(lg).then(function (D) {
       var team = r.team && D.teamById[r.team] ? r.team : "";
       var p = r.pk && D.byKey[r.pk] ? D.byKey[r.pk] : null;
@@ -384,7 +581,7 @@
       if (p) { h += playerHead(D, p, tab) + (tab === "bat" ? batterView(D, p) : bowlerView(D, p)); title = p.name + " - SNCL Analyst"; }
       else if (team) { h += teamView(D, D.teamById[team]); title = D.teamById[team].short + " - SNCL Analyst"; }
       else h += leagueHome(D);
-      $app.innerHTML = h; document.title = title;
+      $app.innerHTML = '<div class="wrap page">' + h + "</div>"; document.title = title;
       wireSelectors(D, lg, team);
       $app.querySelectorAll("[data-team]").forEach(function (b) { b.onclick = function () { go(lg, b.dataset.team, "", ""); }; });
       $app.querySelectorAll("button.row[data-pk]").forEach(function (b) {
@@ -395,10 +592,10 @@
       });
       $app.querySelectorAll(".tab").forEach(function (b) { b.onclick = function () { go(lg, team, p.k, b.dataset.tab); }; });
       window.scrollTo(0, 0);
-    }).catch(function (e) { $app.innerHTML = '<div class="card"><b>Something went wrong.</b><p>' + esc(e.message) + "</p></div>"; });
+    }).catch(function (e) { $app.innerHTML = '<div class="wrap page"><div class="card"><b>Something went wrong.</b><p>' + esc(e.message) + "</p></div></div>"; });
   }
 
   fetch(ASSET_BASE + "data/index.json").then(function (r) { return r.json(); }).then(function (idx) {
     S.idx = idx; window.addEventListener("hashchange", render); render();
-  }).catch(function (e) { $app.innerHTML = '<div class="card"><b>Could not load data.</b><p>' + esc(e.message) + "</p></div>"; });
+  }).catch(function (e) { $app.innerHTML = '<div class="wrap page"><div class="card"><b>Could not load data.</b><p>' + esc(e.message) + "</p></div></div>"; });
 })();
