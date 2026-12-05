@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var $app = document.getElementById("app");
-  var S = { idx: null, cache: {}, lg: null, D: null, byKey: null, teamById: null };
+  var S = { idx: null, cache: {}, lg: null, D: null, byKey: null, teamById: null, f27: {} };
   var ASSET_BASE = (function () {
     var el = document.currentScript || document.querySelector('script[src$="app.js"]');
     if (el && el.src) return el.src.replace(/app\.js(\?.*)?$/, "");
@@ -110,15 +110,38 @@
   }
 
   /* ---------- selectors ---------- */
+  function lgInfo(id) { return S.idx.leagues.filter(function (l) { return l.id === id; })[0]; }
+  function lgFor(season, div) { return S.idx.leagues.filter(function (l) { return l.season === season && l.div === div; })[0]; }
+  function divName(d) { return (S.idx.names && S.idx.names[d]) || ("Division " + d); }
   function leagueSwitch(cur) {
-    return '<div class="leagues" role="tablist" aria-label="League">' + S.idx.leagues.map(function (l) {
-      return '<button class="lg' + (l.id === cur ? " on" : "") + '" data-lg="' + l.id + '" role="tab" aria-selected="' + (l.id === cur) + '">' +
-        '<span class="tag">' + (l.kind === "projected" ? "Projected" : "Played") + "</span><b>" + esc(l.label) + "</b><small>" + esc(l.sub) + "</small></button>";
+    var L = lgInfo(cur);
+    var seasons = [[2026, "Played", "2026 as played", "Every division as it finished in 2026"], [2027, "Projected", "Projected 2027", "Top 2 up, bottom 2 down in every division"]];
+    var h = '<div class="leagues seasons" role="tablist" aria-label="Season">' + seasons.map(function (s) {
+      var on = L.season === s[0];
+      return '<button class="lg' + (on ? " on" : "") + '" data-season="' + s[0] + '" role="tab" aria-selected="' + on + '"><span class="tag">' + s[1] + "</span><b>" + esc(s[2]) + "</b><small>" + esc(s[3]) + "</small></button>";
     }).join("") + "</div>";
+    var divs = (S.idx.order || []).filter(function (d) { return lgFor(L.season, d); });
+    h += '<div class="sel divsel' + (L.season === 2027 ? " one" : "") + '"><div class="field"><label for="divSel">' + (L.season === 2027 ? "2027 division (projected)" : "2026 division") + '</label><select id="divSel">' +
+      divs.map(function (d) { return '<option value="' + esc(d) + '"' + (d === L.div ? " selected" : "") + ">" + esc(divName(d)) + "</option>"; }).join("") + "</select></div>";
+    if (L.season === 2026) {
+      var D = S.cache[cur], opts = [];
+      if (D) D.teams.forEach(function (t) { if (t.div27 && opts.indexOf(t.div27) < 0) opts.push(t.div27); });
+      opts.sort(function (x, y) { return S.idx.order.indexOf(x) - S.idx.order.indexOf(y); });
+      var f = S.f27[cur] || "";
+      h += '<div class="field"><label for="f27Sel">Filter by 2027 division</label><select id="f27Sel"><option value="">All teams</option>' +
+        opts.map(function (d) { return '<option value="' + esc(d) + '"' + (d === f ? " selected" : "") + ">" + esc(divName(d)) + " in 2027</option>"; }).join("") + "</select></div>";
+    }
+    return h + "</div>";
+  }
+  function f27Teams(D) {
+    var f = S.f27[D.league.id] || "";
+    return D.teams.filter(function (t) { return !f || t.div27 === f; });
   }
   function teamSelect(D, teamId) {
-    return '<div class="field"><label for="teamSel">Team</label><select id="teamSel"><option value="">All teams in this league</option>' +
-      D.teams.map(function (t) {
+    var ts = f27Teams(D);
+    if (teamId && !ts.some(function (t) { return t.id === teamId; })) ts = ts.concat(D.teams.filter(function (t) { return t.id === teamId; }));
+    return '<div class="field"><label for="teamSel">Team</label><select id="teamSel"><option value="">' + (S.f27[D.league.id] ? "All teams in this filter" : "All teams in this league") + '</option>' +
+      ts.map(function (t) {
         return '<option value="' + esc(t.id) + '"' + (t.id === teamId ? " selected" : "") + ">" + esc(t.short) + "</option>";
       }).join("") + "</select></div>";
   }
@@ -134,14 +157,22 @@
     return bits.join(" · ");
   }
   function wireSelectors(D, lg, teamId) {
-    document.querySelectorAll(".lg").forEach(function (b) {
-      b.onclick = function () { go(b.dataset.lg, "", "", ""); };
+    var cur = lgInfo(lg);
+    document.querySelectorAll(".lg[data-season]").forEach(function (b) {
+      b.onclick = function () {
+        var to = lgFor(+b.dataset.season, cur.div) || lgFor(+b.dataset.season, S.idx.order[0]);
+        if (to && to.id !== lg) go(to.id, "", "", "");
+      };
     });
+    document.getElementById("divSel").onchange = function (e) { var to = lgFor(cur.season, e.target.value); if (to) go(to.id, "", "", ""); };
+    var fs = document.getElementById("f27Sel");
+    if (fs) fs.onchange = function (e) { S.f27[lg] = e.target.value; go(lg, "", "", ""); };
     document.getElementById("teamSel").onchange = function (e) { go(lg, e.target.value, "", ""); };
     var inp = document.getElementById("plIn"), box = document.getElementById("plOpts"), act = -1, shown = [];
     function build(q) {
       q = (q || "").trim().toLowerCase();
-      var pool = D.players.filter(function (p) { return !teamId || D.teamByName[p.team].id === teamId; });
+      var allowed = {}; f27Teams(D).forEach(function (t) { allowed[t.name] = 1; });
+      var pool = D.players.filter(function (p) { return teamId ? D.teamByName[p.team].id === teamId : allowed[p.team]; });
       if (q) pool = pool.filter(function (p) { return p.name.toLowerCase().indexOf(q) >= 0; });
       pool.sort(function (a, b) {
         var sa = ((a.bat || {}).runs || 0) + 10 * ((a.bowl || {}).wk || 0), sb = ((b.bat || {}).runs || 0) + 10 * ((b.bowl || {}).wk || 0);
@@ -182,10 +213,12 @@
 
   /* ---------- views ---------- */
   function leagueHome(D) {
-    var L = D.league, eb = D.teams.filter(function (t) { return t.is_eb; })[0];
+    var L = D.league, ts = f27Teams(D), f = S.f27[L.id] || "";
+    var names = {}; ts.forEach(function (t) { names[t.name] = 1; });
+    var np = D.players.filter(function (p) { return names[p.team]; }).length;
     var h = '<div class="hero"><h1>' + esc(L.label) + '</h1><div class="sub">' + esc(L.sub) + "</div>" +
-      '<div class="chips"><span class="chip lime">' + D.teams.length + ' teams</span><span class="chip">' + D.players.length + ' players</span></div></div>';
-    h += '<p class="hint">Pick a team below, or search for a player above.</p><div class="teamgrid">' + D.teams.map(function (t) {
+      '<div class="chips"><span class="chip lime">' + ts.length + ' teams</span><span class="chip">' + np + ' players</span>' + (f ? '<span class="chip">Filtered: ' + esc(divName(f)) + " in 2027</span>" : "") + "</div></div>";
+    h += '<p class="hint">Pick a team below, or search for a player above.</p><div class="teamgrid">' + ts.map(function (t) {
       var nb = D.players.filter(function (p) { return p.team === t.name; }).length;
       return '<button class="tcard' + (t.is_eb ? " eb" : "") + '" data-team="' + esc(t.id) + '"><b>' + esc(t.short) + "</b><small>" + nb + " players</small></button>";
     }).join("") + "</div>";
@@ -314,14 +347,17 @@
   function aboutView() {
     return '<div class="card about"><h2>About SNCL Analyst</h2>' +
       "<p>SNCL Analyst is a scouting notebook for club cricketers. Pick a league, a team and a player to see how a batter gets out, where a bowler takes his wickets, and how to play each of them. It is independent analysis of public scorecards. It is not an official league or club product and is not affiliated with or endorsed by any league or club.</p>" +
-      "<h2>Where the data comes from</h2><ul><li>Every figure is built from the public Play-Cricket scorecards of the 2026 season: runs, balls, boundaries, how out, bowler, fielder, fall of wickets and bowling figures.</li><li>The analysis covers Division D and Division K for 2026, plus two projected 2027 leagues.</li></ul>" +
+      "<h2>Where the data comes from</h2><ul><li>Every figure is built from the public Play-Cricket scorecards of the 2026 season: runs, balls, boundaries, how out, bowler, fielder, fall of wickets and bowling figures.</li><li>The analysis covers every South Notts Cricket League division in 2026 (Divisions A to N, plus Development Green and Development Gold), and a projected 2027 version of each.</li></ul>" +
       "<h2>What it can't tell you</h2><ul><li><b>No ball-by-ball and no wagon wheels.</b> Scorecards don't show where a batter hits it or where he was caught. So there are no scoring-zone or fielding-position plans. Advice is based on how, when and to whom a batter got out.</li>" +
       "<li><b>Pace and spin are usually inferred.</b> Scorecards don't record bowling type. We infer it from who opened the bowling, stumpings and keeper catches. Only medium or high confidence inferences are shown as Pace or Spin; a low-confidence inference is treated as type unknown, in the bowler's own profile and in every batter's pace v spin split. Many bowlers stay as &quot;type unknown&quot;. Treat inferred types as a hint.</li>" +
       "<li><b>A few East Bridgford bowling types are confirmed</b> rather than inferred (Tom Hodgson, Martin Mitchell, Lee Gomersall and Karl Glendenning as spin; Daniel Wright and Richard Povey as pace). Those override any inference and are labelled Confirmed. More confirmations can be added later.</li>" +
       "<li><b>Small samples.</b> A club batter has 10 to 20 innings in a season. Each profile shows a confidence label; below about 8 dismissals, patterns are guesses.</li>" +
       "<li><b>Baselines</b> are the average across everyone in that league view, not an official league figure.</li></ul>" +
-      "<h2>How the 2027 leagues were projected</h2><ul><li><b>2027 First XI league:</b> Division D with its top two and bottom two removed, then the bottom two from Division C and the top two from Division E added. That gives Radcliffe-on-Trent 2nd XI and Notts Unity Casuals 2nd XI (from C), and Calverton 2nd XI and Midlands 1st XI (from E).</li>" +
-      "<li><b>2027 Second XI league:</b> Division K with its top two and bottom two removed, then the bottom two from Division J and the top two from Division L added.</li>" +
+      "<h2>How the 2027 leagues were projected</h2><ul><li>The divisions are treated as one ladder: A at the top, then B, C, D, E, F, G, H, J, K, L, M and N at the bottom (there is no Division I).</li>" +
+      "<li>In every division the top two go up a division and the bottom two go down. Division A keeps its top two because there is nowhere higher to go, and Division N sends two up but nobody comes in from below.</li>" +
+      "<li>So 2027 Division D, for example, is Division D without its top two and bottom two, plus the bottom two from Division C and the top two from Division E.</li>" +
+      "<li>Development Green and Development Gold are separate development groups, so their 2027 line-ups are left as they were in 2026.</li>" +
+      "<li>The real league can differ: some divisions are different sizes, and clubs can decline promotion or be kept apart from their own other sides. This view uses the simple rule everywhere.</li>" +
       "<li>Final 2026 positions were worked out by adding up the points on every scorecard. Any points deductions or club decisions made outside the scorecards aren't included, so the real 2027 line-ups may differ.</li>" +
       "<li>Players who join, leave or move between sides in the winter aren't reflected. Figures for promoted and relegated teams come from a different division, so they may overstate or understate how a player goes in his new league.</li></ul>" +
       "<h2>Reading the charts</h2><ul><li>Dark bars are the player; grey bars are the league baseline. Red or green means well above or below the league rate.</li></ul></div>";
@@ -333,7 +369,7 @@
     document.getElementById("nav-about").classList.toggle("on", r.page === "about");
     document.getElementById("nav-scout").classList.toggle("on", r.page !== "about");
     if (r.page === "about") { $app.innerHTML = aboutView(); window.scrollTo(0, 0); document.title = "About - SNCL Analyst"; return; }
-    var lg = r.lg && S.idx.leagues.some(function (l) { return l.id === r.lg; }) ? r.lg : S.idx.leagues[0].id;
+    var lg = r.lg && S.idx.leagues.some(function (l) { return l.id === r.lg; }) ? r.lg : (S.idx.default || S.idx.leagues[0].id);
     $app.innerHTML = '<p class="loading">Loading ' + esc(lg) + "…</p>";
     loadLeague(lg).then(function (D) {
       var team = r.team && D.teamById[r.team] ? r.team : "";

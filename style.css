@@ -135,3 +135,9 @@ table.t td.n,table.t th.n{text-align:right}
 @media print{.top,.sel,.leagues,.tabs,.foot{display:none}}
 
 @media(max-width:719px){.lg small{display:none}.lg{min-height:48px}}
+/* season toggle + division selectors (all divisions) */
+.leagues.seasons{grid-template-columns:1fr 1fr;margin-bottom:10px}
+@media(min-width:720px){.leagues.seasons{grid-template-columns:1fr 1fr}}
+.sel.divsel{grid-template-columns:1fr 1fr;margin-bottom:8px}
+@media(min-width:720px){.sel.divsel{grid-template-columns:1fr 1fr}}
+.sel.divsel.one{grid-template-columns:1fr}
