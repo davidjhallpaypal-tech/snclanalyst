@@ -129,7 +129,7 @@
       opts.sort(function (x, y) { return S.idx.order.indexOf(x) - S.idx.order.indexOf(y); });
       var f = S.f27[cur] || "";
       h += '<div class="field"><label for="f27Sel">Filter by 2027 division</label><select id="f27Sel"><option value="">All teams</option>' +
-        opts.map(function (d) { return '<option value="' + esc(d) + '"' + (d === f ? " selected" : "") + ">" + esc(divName(d)) + " in 2027</option>"; }).join("") + "</select></div>";
+        opts.map(function (d) { return '<option value="' + esc(d) + '"' + (d === f ? " selected" : "") + ">" + esc(divName(d)) + "</option>"; }).join("") + "</select></div>";
     }
     return h + "</div>";
   }
