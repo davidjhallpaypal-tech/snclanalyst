@@ -53,9 +53,18 @@
   }
 
   /* ---------- small UI parts ---------- */
-  function confChip(c) {
-    var k = /High/.test(c) ? "good" : /Medium/.test(c) && !/Low/.test(c) ? "" : /Low|Insufficient|Very/.test(c) ? "warn" : "";
-    return '<span class="chip ' + k + '">Confidence: ' + esc(c) + "</span>";
+  function scrub(t) {
+    if (t == null || t === "") return t == null ? "" : t;
+    if (Array.isArray(t)) return t.map(scrub).filter(function (x) { return x; });
+    var s = String(t);
+    s = s.replace(/Confidence:\s*(?:Very\s+)?(?:low|medium|high)(?:\s*\([^)]*\))?\.?\s*/gi, "");
+    s = s.replace(/\s*\[Small sample:[^\]]*\]\.?/gi, "");
+    s = s.replace(/Small sample\s*\([^)]*\),\s*so treat as a guide only\.?\s*/gi, "");
+    s = s.replace(/(?:Possibly|Inferred|Confirmed)\s+(?:pace|spin)\s*(?:\([^)]*confidence\))?\.?\s*/gi, "");
+    s = s.replace(/\[(?:confirmed|inferred)\s+(Pace|Spin)(?:\/[A-Za-z-]+)?\]/gi, "[$1]");
+    s = s.replace(/Without wagon-wheel data the side he favours isn't known, but\s*/gi, "");
+    s = s.replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
+    return s;
   }
   function tile(v, label, sub) {
     return '<div class="tile"><b>' + esc(v) + "</b><span>" + esc(label) + "</span>" + (sub ? "<em>" + esc(sub) + "</em>" : "") + "</div>";
@@ -98,16 +107,14 @@
     }).join("") + "</div>";
   }
   function typeChip(b) {
-    var typ = b.type, conf = String(b.tconf || "");
-    if ((typ === "Pace" || typ === "Spin") && conf === "Confirmed") return '<span class="chip lime">' + esc(typ) + " (confirmed)</span>";
-    if ((typ === "Pace" || typ === "Spin") && /^(Medium|High)$/i.test(conf)) return '<span class="chip lime">' + esc(typ) + " (inferred, " + esc(conf.toLowerCase()) + ")</span>";
+    var typ = b.type;
+    if (typ === "Pace" || typ === "Spin") return '<span class="chip lime">' + esc(typ) + "</span>";
     return '<span class="chip">Type unknown</span>';
   }
-  function bowlerTypeLine(typ) {
-    if (typ === "Pace" || typ === "Spin") return typ;
-    if (typ && /confirmed/i.test(typ)) return typ;
-    return "type unknown";
+  function typeWord(typ) {
+    return typ === "Pace" || typ === "Spin" ? typ : "type unknown";
   }
+
 
   /* ---------- selectors ---------- */
   function lgInfo(id) { return S.idx.leagues.filter(function (l) { return l.id === id; })[0]; }
@@ -237,7 +244,7 @@
     }
     h += '<div class="card"><h2>Squad: one-line plans</h2><p class="hint">Tap a player for the full dismissal plan.</p>' + t.squad.map(function (s) {
       var p = D.byKey[s.k]; if (!p) return "";
-      return '<button class="row" data-pk="' + esc(p.k) + '"><span><span class="nm">' + esc(p.name) + '</span><span class="ln">' + esc(s.line || "No plan (not enough data).") + '</span></span><span class="st"><b>' + esc(playerStat(p) || "-") + '</b><br><span class="go">View ›</span></span></button>';
+      return '<button class="row" data-pk="' + esc(p.k) + '"><span><span class="nm">' + esc(p.name) + '</span><span class="ln">' + esc(scrub(s.line) || "No plan (not enough data).") + '</span></span><span class="st"><b>' + esc(playerStat(p) || "-") + '</b><br><span class="go">View ›</span></span></button>';
     }).join("") + "</div>";
     if (t.attack) {
       var a = t.attack, B = D.base.bowl;
@@ -248,12 +255,12 @@
         { label: "Caught behind", v: a.ck, b: B.mix[2] }, { label: "Caught in the field", v: a.cf, b: B.mix[3] }
       ], "");
       h += "<h3>Pace v spin</h3>" + stack([{ n: a.pace_wk, l: "Pace", c: "s-pace" }, { n: a.spin_wk, l: "Spin", c: "s-spin" }, { n: Math.max(0, a.unk_wk), l: "Type unknown", c: "s-unk" }]) +
-        '<p class="note">Wickets by bowler type. Types are confirmed where we have them, otherwise inferred at medium or high confidence only. Low-confidence inferences count as unknown.' +
+        '<p class="note">Wickets by bowler type.' +
         (a.pace && a.pace.length ? " <b>Pace:</b> " + esc(a.pace.join(", ")) + "." : "") + (a.spin && a.spin.length ? " <b>Spin:</b> " + esc(a.spin.join(", ")) + "." : "") + "</p>";
       if (a.notes && a.notes.length) h += "<h3>What it means</h3>" + list(a.notes, "", "");
       h += '<h3>Main wicket-takers</h3><table class="t"><tr><th>Bowler</th><th class="n">Wkts</th><th class="n">Avg</th><th class="n">Econ</th><th>Type</th></tr>' +
         t.top_bowlers.map(function (w) {
-          var typ = (w.type === "Pace" || w.type === "Spin") ? (w.type + (w.tconf === "Confirmed" ? " (confirmed)" : "")) : "?";
+          var typ = (w.type === "Pace" || w.type === "Spin") ? w.type : "?";
           return '<tr data-k="' + esc(w.k) + '" data-tab="bowl"><td><b>' + esc(w.name) + '</b></td><td class="n">' + w.wk + '</td><td class="n">' + num(w.avg, 1) + '</td><td class="n">' + num(w.econ, 2) + "</td><td>" + esc(typ) + "</td></tr>";
         }).join("") + "</table></div>";
     }
@@ -271,14 +278,14 @@
 
   function batterView(D, p) {
     var b = p.bat, B = D.base.bat, t = D.teamByName[p.team];
-    var h = '<div class="hero"><h1>' + esc(p.name) + '</h1><div class="sub">' + esc(t.short) + " · " + esc(b.role || "Batter") + (b.pos ? " · usually No. " + b.pos : "") + '</div><div class="chips"><span class="chip lime">Batting</span>' + confChip(b.conf) + "</div></div>";
+    var h = '<div class="hero"><h1>' + esc(p.name) + '</h1><div class="sub">' + esc(t.short) + " · " + esc(b.role || "Batter") + (b.pos ? " · usually No. " + b.pos : "") + '</div><div class="chips"><span class="chip lime">Batting</span>' + "</div></div>";
     h += '<div class="card"><h2>Key stats</h2><div class="tiles">' + tile(b.runs, "Runs", b.inn + " inns, " + b.no + " n.o.") + tile(num(b.avg, 2), "Average", "league " + B.avg) +
       tile(b.sr == null ? "-" : b.sr, "Strike rate", B.sr ? "league " + B.sr : "") + tile(b.hs, "High score", b.f100 + " x 100, " + b.f50 + " x 50") +
       tile(f(b.bpd), "Balls per dismissal") + tile(b.fours + " / " + b.sixes, "Fours / sixes") + tile(b.brp == null ? "-" : b.brp + "%", "Runs in boundaries") + tile(b.duck, "Ducks") + "</div>" +
       (b.scores && b.scores.length ? '<h3>Innings this season</h3>' + formGuide(b.scores) + '<p class="note">Green is 25+, dark is 50+, red is a duck. * is not out.</p>' : "") + "</div>";
-    h += '<div class="card"><h2>How to get him out</h2>' + list(b.plan, "plan", "Not enough dismissals for a specific plan.") + "</div>";
-    h += '<div class="grid2"><div class="card"><h2>Strengths</h2>' + list(b.strengths, "str", "Nothing stands out as a strength in this sample.") +
-      '</div><div class="card"><h2>Weaknesses</h2>' + list(b.weaknesses, "weak", "No clear weakness showing in this sample.") + "</div></div>";
+    h += '<div class="card"><h2>How to get him out</h2>' + list(scrub(b.plan), "plan", "Not enough dismissals for a specific plan.") + "</div>";
+    h += '<div class="grid2"><div class="card"><h2>Strengths</h2>' + list(scrub(b.strengths), "str", "Nothing stands out as a strength in this sample.") +
+      '</div><div class="card"><h2>Weaknesses</h2>' + list(scrub(b.weaknesses), "weak", "No clear weakness showing in this sample.") + "</div></div>";
     /* dismissal breakdown */
     var rows = BAT_MODES.map(function (l, i) {
       return { label: l, v: pc(b.modes[i], b.out) || 0, b: B.mix[BAT_KEYS[i]], sub: b.modes[i] + "" };
@@ -301,31 +308,29 @@
       h += "<h3>His dismissals by bowler type</h3>" + stack([{ n: ps.pace_outs, l: "Pace", c: "s-pace" }, { n: ps.spin_outs, l: "Spin", c: "s-spin" }, { n: ps.unclassified_outs, l: "Unknown", c: "s-unk" }]);
       if (ps.expected != null) h += '<p class="note">Spin was bowled in roughly <b>' + ps.expected + "%</b> of the classified overs he faced; spin took <b>" + (ps.actual == null ? "-" : ps.actual) + "%</b> of his classified outs.</p>";
     }
-    h += '<div class="box' + (ps.verdict === "spin" || ps.verdict === "pace" ? "" : "") + '">' + esc(ps.label || "No pace or spin data.") + "</div>" +
-      '<p class="note">Scorecards do not record bowling type. A type is shown only when it is confirmed, or inferred at medium or high confidence. Low-confidence inferences are treated as unknown.</p></div>';
+    if (ps.label) h += '<div class="box">' + esc(scrub(ps.label)) + "</div>";
+    h += "</div>";
     /* bowlers who've had him */
     h += '<div class="card"><h2>Bowlers who have dismissed him</h2>';
     if (b.vs && b.vs.length) {
       h += b.vs.map(function (v) {
         var tm = D.teamByName[v[1]];
-        var inner = '<span><span class="nm">' + esc(v[0]) + '</span><span class="ln">' + esc(tm ? tm.short : v[1]) + " · " + esc(v[2] === "Pace" || v[2] === "Spin" ? ((v[6] === "Confirmed") ? "confirmed " : "inferred ") + v[2].toLowerCase() : "type unknown") + " · " + esc(v[4]) + '</span></span><span class="st"><b>' + v[3] + "x</b>" + (v[5] ? '<br><span class="go">Profile ›</span>' : "") + "</span>";
+        var inner = '<span><span class="nm">' + esc(v[0]) + '</span><span class="ln">' + esc(tm ? tm.short : v[1]) + " · " + esc(typeWord(v[2]).toLowerCase()) + " · " + esc(v[4]) + '</span></span><span class="st"><b>' + v[3] + "x</b>" + (v[5] ? '<br><span class="go">Profile ›</span>' : "") + "</span>";
         return v[5] ? '<button class="row" data-pk="' + esc(v[5]) + '" data-tab="bowl">' + inner + "</button>" : '<div class="row" style="cursor:default">' + inner + "</div>";
       }).join("");
     } else h += '<p class="empty">No bowler data for his dismissals.</p>';
     h += "</div>";
-    h += '<div class="card"><h2>Sample size and confidence</h2>' + confChip(b.conf) + '<p style="margin:8px 0 0">' + esc(b.conf_note) + "</p>" +
-      '<p class="note">No ball-by-ball or wagon-wheel data is available, so we cannot say which side of the wicket he scores or where he is caught. Plans use how he was out, when, and who got him.</p></div>';
     return h;
   }
 
   function bowlerView(D, p) {
     var w = p.bowl, B = D.base.bowl, t = D.teamByName[p.team], n = sum(w.modes);
-    var h = '<div class="hero"><h1>' + esc(p.name) + '</h1><div class="sub">' + esc(t.short) + '</div><div class="chips"><span class="chip lime">Bowling</span>' + typeChip(w) + '<span class="chip' + (w.sample === "OK" ? " good" : " warn") + '">Sample: ' + esc(w.sample) + "</span>" + "</div></div>";
+    var h = '<div class="hero"><h1>' + esc(p.name) + '</h1><div class="sub">' + esc(t.short) + '</div><div class="chips"><span class="chip lime">Bowling</span>' + typeChip(w) + "</div></div>";
     h += '<div class="card"><h2>Key stats</h2><div class="tiles">' + tile(w.wk, "Wickets", w.inn + " innings") + tile(num(w.avg, 2), "Average", B.avg ? "league " + B.avg : "") + tile(num(w.econ, 2), "Economy", B.econ ? "league " + B.econ : "") +
       tile(num(w.sr, 1), "Strike rate", B.sr ? "league " + B.sr : "") + tile(w.overs, "Overs", w.mdn + " maidens") + tile(f(w.best), "Best figures") + tile(w.three + " / " + w.five, "3+ / 5+ wkt hauls") + tile((w.wides + w.nb), "Wides + no-balls") + "</div></div>";
-    h += '<div class="card"><h2>How to play him</h2>' + list(w.how, "plan", "Not enough wickets for a specific plan.") + '<div class="box"><b>Type:</b> ' + esc(w.tlabel) + (w.tev ? '<br><span style="color:var(--mute);font-size:13px">' + (w.tconf === 'Confirmed' ? 'Source: ' : 'Evidence: ') + esc(w.tev) + "</span>" : "") + "</div></div>";
-    h += '<div class="grid2"><div class="card"><h2>Strengths</h2>' + list(w.strengths, "str", "Nothing stands out as a strength in this sample.") +
-      '</div><div class="card"><h2>Weaknesses</h2>' + list(w.weaknesses, "weak", "No clear weakness showing in this sample.") + "</div></div>";
+    h += '<div class="card"><h2>How to play him</h2>' + list(scrub(w.how), "plan", "Not enough wickets for a specific plan.") + '<div class="box"><b>Type:</b> ' + esc(typeWord(w.type) === "type unknown" ? "Type unknown" : typeWord(w.type)) + "</div></div>";
+    h += '<div class="grid2"><div class="card"><h2>Strengths</h2>' + list(scrub(w.strengths), "str", "Nothing stands out as a strength in this sample.") +
+      '</div><div class="card"><h2>Weaknesses</h2>' + list(scrub(w.weaknesses), "weak", "No clear weakness showing in this sample.") + "</div></div>";
     h += '<div class="card"><h2>How he takes wickets v the league</h2>' + (n ? legend("This bowler", "League baseline") + bars(BOWL_MODES.map(function (l, i) { return { label: l, v: pc(w.modes[i], n) || 0, b: B.mix[i], sub: w.modes[i] + "" }; }), "good") +
       '<p class="note">From ' + n + " wickets credited to him on the scorecards. Green bars are well above the league rate.</p>" : '<p class="empty">No credited wickets.</p>') + "</div>";
     h += '<div class="card"><h2>When he takes them</h2>';
@@ -340,7 +345,6 @@
     if (w.pw != null) h += '<p class="note"><b>Wicket in ' + w.pw + "% of his innings.</b> " + esc(w.cons || "") + "</p>";
     h += "</div>";
     if (w.fielders) h += '<div class="card"><h2>Who takes the catches behind him</h2><p style="margin:0">' + esc(w.fielders) + "</p></div>";
-    h += '<div class="card"><h2>Sample size and confidence</h2><p style="margin:0">' + esc(w.inn) + " innings bowled, " + esc(w.wk) + " wickets. " + (w.sample === "OK" ? "A fair sample." : w.sample === "Small" ? "Small sample: use these patterns as hints, not facts." : "Very small sample: treat everything here as a guess.") + " Bowler type is confirmed where we have it, otherwise inferred at medium or high confidence only. Low-confidence inferences are shown as type unknown. No ball-by-ball data.</p></div>";
     return h;
   }
 
@@ -349,9 +353,8 @@
       "<p>SNCL Analyst is a scouting notebook for club cricketers. Pick a league, a team and a player to see how a batter gets out, where a bowler takes his wickets, and how to play each of them. It is independent analysis of public scorecards. It is not an official league or club product and is not affiliated with or endorsed by any league or club.</p>" +
       "<h2>Where the data comes from</h2><ul><li>Every figure is built from the public Play-Cricket scorecards of the 2026 season: runs, balls, boundaries, how out, bowler, fielder, fall of wickets and bowling figures.</li><li>The analysis covers every South Notts Cricket League division in 2026 (Divisions A to N, plus Development Green and Development Gold), and a projected 2027 version of each.</li></ul>" +
       "<h2>What it can't tell you</h2><ul><li><b>No ball-by-ball and no wagon wheels.</b> Scorecards don't show where a batter hits it or where he was caught. So there are no scoring-zone or fielding-position plans. Advice is based on how, when and to whom a batter got out.</li>" +
-      "<li><b>Pace and spin are usually inferred.</b> Scorecards don't record bowling type. We infer it from who opened the bowling, stumpings and keeper catches. Only medium or high confidence inferences are shown as Pace or Spin; a low-confidence inference is treated as type unknown, in the bowler's own profile and in every batter's pace v spin split. Many bowlers stay as &quot;type unknown&quot;. Treat inferred types as a hint.</li>" +
-      "<li><b>A few East Bridgford bowling types are confirmed</b> rather than inferred (Tom Hodgson, Martin Mitchell, Lee Gomersall and Karl Glendenning as spin; Daniel Wright and Richard Povey as pace). Those override any inference and are labelled Confirmed. More confirmations can be added later.</li>" +
-      "<li><b>Small samples.</b> A club batter has 10 to 20 innings in a season. Each profile shows a confidence label; below about 8 dismissals, patterns are guesses.</li>" +
+      "<li><b>Pace and spin are usually inferred.</b> Scorecards don't record bowling type. We infer it from who opened the bowling, stumpings and keeper catches. Only the clearer inferences are shown as Pace or Spin; otherwise the type is shown as unknown, both on the bowler's own profile and in every batter's pace v spin split. Many bowlers stay as &quot;type unknown&quot;. Treat inferred types as a hint.</li>" +
+      "<li><b>A few East Bridgford bowling types were provided by David</b> rather than inferred (Tom Hodgson, Martin Mitchell, Lee Gomersall and Karl Glendenning as spin; Daniel Wright and Richard Povey as pace). Those override any inference. More can be added later.</li>" +
       "<li><b>Baselines</b> are the average across everyone in that league view, not an official league figure.</li></ul>" +
       "<h2>How the 2027 leagues were projected</h2><ul><li>The divisions are treated as one ladder: A at the top, then B, C, D, E, F, G, H, J, K, L, M and N at the bottom (there is no Division I).</li>" +
       "<li>In every division the top two go up a division and the bottom two go down. Division A keeps its top two because there is nowhere higher to go, and Division N sends two up but nobody comes in from below.</li>" +

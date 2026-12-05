@@ -12,7 +12,7 @@
    "sub": "Division A as played in 2026",
    "teams": 10,
    "players": 252,
-   "bytes": 672993
+   "bytes": 650405
   },
   {
    "id": "a27",
@@ -26,7 +26,7 @@
    "sub": "Division A as it should look in 2027 (projected)",
    "teams": 10,
    "players": 226,
-   "bytes": 622038
+   "bytes": 601877
   },
   {
    "id": "b26",
@@ -40,7 +40,7 @@
    "sub": "Division B as played in 2026",
    "teams": 10,
    "players": 254,
-   "bytes": 674645
+   "bytes": 652101
   },
   {
    "id": "b27",
@@ -54,7 +54,7 @@
    "sub": "Division B as it should look in 2027 (projected)",
    "teams": 10,
    "players": 284,
-   "bytes": 711317
+   "bytes": 687076
   },
   {
    "id": "c26",
@@ -68,7 +68,7 @@
    "sub": "Division C as played in 2026",
    "teams": 10,
    "players": 267,
-   "bytes": 776799
+   "bytes": 750494
   },
   {
    "id": "c27",
@@ -82,7 +82,7 @@
    "sub": "Division C as it should look in 2027 (projected)",
    "teams": 10,
    "players": 235,
-   "bytes": 668009
+   "bytes": 644998
   },
   {
    "id": "d26",
@@ -96,7 +96,7 @@
    "sub": "Division D as played in 2026",
    "teams": 10,
    "players": 251,
-   "bytes": 689036
+   "bytes": 661701
   },
   {
    "id": "d27",
@@ -110,7 +110,7 @@
    "sub": "Division D as it should look in 2027 (projected)",
    "teams": 10,
    "players": 284,
-   "bytes": 749632
+   "bytes": 718602
   },
   {
    "id": "e26",
@@ -124,7 +124,7 @@
    "sub": "Division E as played in 2026",
    "teams": 10,
    "players": 294,
-   "bytes": 805891
+   "bytes": 776267
   },
   {
    "id": "e27",
@@ -138,7 +138,7 @@
    "sub": "Division E as it should look in 2027 (projected)",
    "teams": 10,
    "players": 257,
-   "bytes": 716356
+   "bytes": 691273
   },
   {
    "id": "f26",
@@ -152,7 +152,7 @@
    "sub": "Division F as played in 2026",
    "teams": 10,
    "players": 289,
-   "bytes": 775772
+   "bytes": 748728
   },
   {
    "id": "f27",
@@ -166,7 +166,7 @@
    "sub": "Division F as it should look in 2027 (projected)",
    "teams": 10,
    "players": 288,
-   "bytes": 759615
+   "bytes": 731902
   },
   {
    "id": "g26",
@@ -180,7 +180,7 @@
    "sub": "Division G as played in 2026",
    "teams": 10,
    "players": 292,
-   "bytes": 757106
+   "bytes": 731610
   },
   {
    "id": "g27",
@@ -194,7 +194,7 @@
    "sub": "Division G as it should look in 2027 (projected)",
    "teams": 10,
    "players": 300,
-   "bytes": 760133
+   "bytes": 733501
   },
   {
    "id": "h26",
@@ -208,7 +208,7 @@
    "sub": "Division H as played in 2026",
    "teams": 10,
    "players": 324,
-   "bytes": 813164
+   "bytes": 783605
   },
   {
    "id": "h27",
@@ -222,7 +222,7 @@
    "sub": "Division H as it should look in 2027 (projected)",
    "teams": 10,
    "players": 352,
-   "bytes": 841193
+   "bytes": 810349
   },
   {
    "id": "j26",
@@ -236,7 +236,7 @@
    "sub": "Division J as played in 2026",
    "teams": 10,
    "players": 326,
-   "bytes": 819707
+   "bytes": 790008
   },
   {
    "id": "j27",
@@ -250,7 +250,7 @@
    "sub": "Division J as it should look in 2027 (projected)",
    "teams": 10,
    "players": 327,
-   "bytes": 800664
+   "bytes": 771334
   },
   {
    "id": "k26",
@@ -264,7 +264,7 @@
    "sub": "Division K as played in 2026",
    "teams": 10,
    "players": 332,
-   "bytes": 798873
+   "bytes": 770370
   },
   {
    "id": "k27",
@@ -278,7 +278,7 @@
    "sub": "Division K as it should look in 2027 (projected)",
    "teams": 10,
    "players": 322,
-   "bytes": 770865
+   "bytes": 742764
   },
   {
    "id": "l26",
@@ -292,7 +292,7 @@
    "sub": "Division L as played in 2026",
    "teams": 10,
    "players": 310,
-   "bytes": 785583
+   "bytes": 756290
   },
   {
    "id": "l27",
@@ -306,7 +306,7 @@
    "sub": "Division L as it should look in 2027 (projected)",
    "teams": 10,
    "players": 316,
-   "bytes": 767466
+   "bytes": 738412
   },
   {
    "id": "m26",
@@ -320,7 +320,7 @@
    "sub": "Division M as played in 2026",
    "teams": 10,
    "players": 361,
-   "bytes": 840017
+   "bytes": 810414
   },
   {
    "id": "m27",
@@ -334,7 +334,7 @@
    "sub": "Division M as it should look in 2027 (projected)",
    "teams": 10,
    "players": 332,
-   "bytes": 785753
+   "bytes": 757745
   },
   {
    "id": "n26",
@@ -348,7 +348,7 @@
    "sub": "Division N as played in 2026",
    "teams": 12,
    "players": 371,
-   "bytes": 800423
+   "bytes": 771765
   },
   {
    "id": "n27",
@@ -362,7 +362,7 @@
    "sub": "Division N as it should look in 2027 (projected)",
    "teams": 12,
    "players": 400,
-   "bytes": 841581
+   "bytes": 811056
   },
   {
    "id": "dgr26",
@@ -376,7 +376,7 @@
    "sub": "Development Green as played in 2026",
    "teams": 7,
    "players": 196,
-   "bytes": 435502
+   "bytes": 419927
   },
   {
    "id": "dgr27",
@@ -390,7 +390,7 @@
    "sub": "Development Green as it should look in 2027 (projected)",
    "teams": 7,
    "players": 196,
-   "bytes": 435537
+   "bytes": 419962
   },
   {
    "id": "dgo26",
@@ -404,7 +404,7 @@
    "sub": "Development Gold as played in 2026",
    "teams": 8,
    "players": 195,
-   "bytes": 417384
+   "bytes": 401266
   },
   {
    "id": "dgo27",
@@ -418,7 +418,7 @@
    "sub": "Development Gold as it should look in 2027 (projected)",
    "teams": 8,
    "players": 195,
-   "bytes": 417419
+   "bytes": 401301
   }
  ],
  "order": [
