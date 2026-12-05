@@ -1,0 +1,49 @@
+{
+ "leagues": [
+  {
+   "id": "d27",
+   "label": "2027 First XI league",
+   "short": "2027 1st XI",
+   "kind": "projected",
+   "tier": "D",
+   "sub": "Division D as it should look in 2027 (projected)",
+   "teams": 10,
+   "players": 284,
+   "bytes": 741830
+  },
+  {
+   "id": "k27",
+   "label": "2027 Second XI league",
+   "short": "2027 2nd XI",
+   "kind": "projected",
+   "tier": "K",
+   "sub": "Division K as it should look in 2027 (projected)",
+   "teams": 10,
+   "players": 322,
+   "bytes": 763047
+  },
+  {
+   "id": "d26",
+   "label": "2026 Division D",
+   "short": "2026 Div D",
+   "kind": "actual",
+   "tier": "D",
+   "sub": "Division D as played in 2026",
+   "teams": 10,
+   "players": 251,
+   "bytes": 681539
+  },
+  {
+   "id": "k26",
+   "label": "2026 Division K",
+   "short": "2026 Div K",
+   "kind": "actual",
+   "tier": "K",
+   "sub": "Division K as played in 2026",
+   "teams": 10,
+   "players": 332,
+   "bytes": 792553
+  }
+ ],
+ "built": "2026-12-05"
+}
